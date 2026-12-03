@@ -2,90 +2,70 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
+<meta name="color-scheme" content="dark"><meta name="theme-color" content="#0a0a0a">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Solicitar cuenta de empresa - Nivelato</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="description" content="Solicita una cuenta de empresa de Nivelato para tu compañía en Puerto Rico.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --bg:#0b0b0e; --bg2:#121216; --card:#16161c; --line:#232329;
-    --ink:#f2f1ec; --muted:#a7a7b3; --dim:#6d6d78;
-    --amber:#ffffff; --amber2:#e6e6e9; --laser:#69db7c; --red:#e5484d;
-    --radius:14px;
-  }
-  *{margin:0;padding:0;box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
-  ::selection{background:var(--amber);color:#111}
-  a{color:inherit}
-  .wrap{max-width:760px;margin:0 auto;padding:0 24px}
-  /* nav */
-  nav{position:sticky;top:0;z-index:50;background:rgba(11,11,14,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
-  .brand{font-family:'Space Grotesk';font-weight:700;font-size:1.15rem;letter-spacing:.02em;display:flex;align-items:center;gap:10px;text-decoration:none}
-  .brand .tick{width:26px;height:26px;border:2px solid var(--amber);border-radius:6px;position:relative;flex:none}
-  .brand .tick::after{content:"";position:absolute;left:5px;top:5px;width:12px;height:6px;border-left:3px solid var(--amber);border-bottom:3px solid var(--amber);transform:rotate(-45deg)}
-  /* hero */
-  header{padding:72px 0 32px;position:relative;overflow:hidden}
-  header::before{content:"";position:absolute;top:-120px;right:-120px;width:480px;height:480px;background:radial-gradient(circle,rgba(255,255,255,.10),transparent 65%);pointer-events:none}
-  .kicker{font-family:'JetBrains Mono',monospace;font-size:.78rem;letter-spacing:.28em;color:var(--amber);text-transform:uppercase;margin-bottom:18px}
-  h1{font-family:'Space Grotesk';font-size:clamp(2rem,5vw,3.2rem);line-height:1.06;font-weight:700;letter-spacing:-.02em}
-  .lede{margin-top:16px;font-size:1.05rem;color:var(--muted);max-width:58ch}
-  /* form */
-  form{padding:24px 0 90px}
-  fieldset{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px;margin:0 0 22px;min-width:0}
-  legend{font-family:'Space Grotesk';font-weight:600;font-size:1.12rem;padding:0 12px}
-  .field{margin-bottom:18px}
-  .field:last-child{margin-bottom:0}
-  label{display:block;font-size:.92rem;font-weight:500;margin-bottom:7px}
-  label .req{color:var(--amber);font-weight:600}
-  .hint{font-size:.82rem;color:var(--dim);margin-top:5px}
-  input[type=text],input[type=email],input[type=tel],input[type=number],select,textarea{
-    width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:10px;
-    color:var(--ink);font-family:inherit;font-size:.95rem;padding:12px 14px;outline:none;
-    transition:border-color .15s, box-shadow .15s;
-  }
-  input:focus,select:focus,textarea:focus{border-color:var(--amber);box-shadow:0 0 0 3px rgba(255,255,255,.18)}
-  input.invalid,select.invalid,textarea.invalid{border-color:var(--red);box-shadow:0 0 0 3px rgba(229,72,77,.15)}
-  .radio-group.invalid-group .radio-card{border-color:var(--red)}
-  textarea{resize:vertical;min-height:96px}
-  .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-  .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
-  @media(max-width:620px){.row2,.row3{grid-template-columns:1fr}}
-  .radio-group{display:flex;flex-direction:column;gap:10px}
-  .radio-card{display:flex;align-items:flex-start;gap:12px;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:13px 15px;cursor:pointer;transition:border-color .15s}
-  .radio-card:hover{border-color:var(--dim)}
-  .radio-card input{accent-color:var(--amber);margin-top:4px;flex:none;width:17px;height:17px}
-  .radio-card .rt{font-weight:600;font-size:.95rem}
-  .radio-card .rd{font-size:.85rem;color:var(--muted)}
-  .radio-card.selected{border-color:var(--amber);box-shadow:0 0 0 3px rgba(255,255,255,.12)}
-  .err{font-size:.83rem;color:var(--red);margin-top:6px;display:none}
-  .err.show{display:block}
-  .form-error{background:rgba(229,72,77,.1);border:1px solid rgba(229,72,77,.4);color:#ff9a9e;border-radius:10px;padding:13px 16px;font-size:.92rem;margin-bottom:20px;display:none}
-  .form-error.show{display:block}
-  .btn{display:inline-block;background:var(--amber);color:#141414;font-weight:600;padding:14px 34px;border-radius:999px;font-size:1rem;border:none;cursor:pointer;font-family:inherit;transition:transform .15s,box-shadow .15s,opacity .15s;width:100%}
-  .btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 8px 24px rgba(255,255,255,.22)}
-  .btn:disabled{opacity:.55;cursor:wait}
-  /* success */
-  #success{display:none;text-align:center;padding:80px 0 100px}
-  #success.show{display:block}
-  #success .check{width:76px;height:76px;border:3px solid var(--laser);border-radius:50%;margin:0 auto 26px;position:relative}
-  #success .check::after{content:"";position:absolute;left:22px;top:20px;width:24px;height:14px;border-left:4px solid var(--laser);border-bottom:4px solid var(--laser);transform:rotate(-45deg)}
-  #success h2{font-family:'Space Grotesk';font-size:1.9rem;margin-bottom:14px}
-  #success p{color:var(--muted);max-width:52ch;margin:0 auto 8px}
-  footer{border-top:1px solid var(--line);padding:28px 0;color:var(--dim);font-size:.85rem}
-  footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-  footer a{color:var(--muted);text-decoration:none}
-  footer a:hover{color:var(--ink)}
+:root{--bg:#0a0a0a;--fg:#ededed;--body:#a8a8a8;--mut:#6b6b6b;--line:#262626;--red:#d46a6a;--amber:#ededed}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);color-scheme:dark}
+body{background:var(--bg);color:var(--body);font:400 17px/1.7 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--fg);text-decoration:underline;text-decoration-color:#444;text-underline-offset:.2em}
+a:hover{text-decoration-color:var(--fg)}
+.wrap{max-width:560px;margin:0 auto;padding:0 24px}
+nav{padding:36px 0 0}
+.brand{color:var(--fg);font-weight:600;text-decoration:none}
+header{padding:56px 0 36px}
+.kicker{color:var(--mut);font-size:.85rem;margin-bottom:10px}
+h1{color:var(--fg);font-weight:600;font-size:1.5rem;line-height:1.3;margin-bottom:14px}
+.lede{color:var(--body)}
+fieldset{border:0;border-top:1px solid var(--line);padding:26px 0 8px;margin-bottom:10px}
+legend{color:var(--fg);font-weight:600;padding-right:12px;font-size:1rem}
+.field{margin-bottom:20px}
+label{display:block;color:var(--body);font-size:.9rem;margin-bottom:6px}
+.req{color:var(--mut)}
+input[type=text],input[type=tel],input[type=email],input[type=number],select,textarea{width:100%;font:inherit;font-size:1rem;color:var(--fg);background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:8px 0;outline:0;transition:border-color .2s}
+textarea{min-height:90px;resize:vertical}
+select option{background:#111;color:var(--fg)}
+input::placeholder,textarea::placeholder{color:#4a4a4a}
+input:focus,select:focus,textarea:focus{border-bottom-color:var(--fg)}
+input.invalid,select.invalid,textarea.invalid{border-bottom-color:var(--red)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px}
+@media(max-width:560px){.row2,.row3{grid-template-columns:1fr;gap:0}}
+.radio-group{display:flex;flex-direction:column;gap:2px}
+.radio-card{display:flex;align-items:flex-start;gap:12px;padding:8px 0;margin:0;cursor:pointer;color:var(--mut);transition:color .2s}
+.radio-card input{margin-top:.5em;accent-color:#ededed}
+.radio-card .rt{color:var(--body)}
+.radio-card .rd{font-size:.85rem;color:var(--mut)}
+.radio-card.selected .rt{color:var(--fg);text-decoration:underline dotted;text-underline-offset:.22em;text-decoration-thickness:1px}
+.radio-group.invalid-group .radio-card .rt{color:var(--red)}
+.err{font-size:.85rem;color:var(--red);margin-top:6px;display:none}
+.err.show{display:block}
+.form-error{display:none;color:var(--red);margin-bottom:20px}
+.form-error.show{display:block}
+.btn{background:transparent;color:var(--fg);font:inherit;font-weight:600;border:0;border-bottom:1px solid var(--fg);padding:4px 0;cursor:pointer;margin:14px 0 22px}
+.btn:hover{color:#fff;border-bottom-color:#fff}
+.btn:disabled{color:var(--mut);border-color:var(--line);cursor:default}
+.hint{color:var(--mut);font-size:.85rem;margin-bottom:8px}
+.hint a{color:var(--body)!important}
+#success{display:none;padding:96px 0}
+#success.show{display:block}
+#success .check{display:none}
+#success h2{color:var(--fg);font-weight:600;font-size:1.5rem;margin-bottom:14px}
+#success p{max-width:52ch;margin-bottom:10px;text-align:left!important}
+#success a{color:var(--fg)!important}
+footer{padding:48px 0 56px;color:var(--mut);font-size:.85rem}
+footer a{color:var(--mut)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 </style>
 </head>
 <body>
 <nav>
   <div class="wrap">
-    <a class="brand" href="https://nivelatolabs.com/"><img src="./assets/breakout-gradient.svg" alt="" width="26" height="26" />Nivelato</a>
+    <a class="brand" href="https://nivelatolabs.com/">Nivelato</a>
   </div>
 </nav>
 
@@ -242,8 +222,8 @@
     </fieldset>
 
     <button type="submit" class="btn" id="submit-btn">Enviar solicitud</button>
-    <p class="hint" style="text-align:center;margin-top:14px">Al enviar aceptas que usemos estos datos para evaluar tu solicitud. <a href="https://legobele.github.io/nivelato/privacy.html" style="color:var(--amber)">Política de privacidad</a>.</p>
-    <p class="hint" style="text-align:center;margin-top:14px">Revisamos cada solicitud manualmente. Te contactamos al correo o teléfono indicado.</p>
+    <p class="hint">Al enviar aceptas que usemos estos datos para evaluar tu solicitud. <a href="https://legobele.github.io/nivelato/privacy.html" style="color:var(--amber)">Política de privacidad</a>.</p>
+    <p class="hint">Revisamos cada solicitud manualmente. Te contactamos al correo o teléfono indicado.</p>
   </form>
 </div>
 
@@ -412,9 +392,5 @@ form.addEventListener('submit', async e => {
   }
 });
 </script>
-<script src="./niv-settings.js"></script>
-<script>window.NivEnvMarkConfig = { interceptSubmits: false };</script>
-<script src="./niv-envmark.js"></script>
-<script src="./press-yaoi.js"></script>
 </body>
 </html>
