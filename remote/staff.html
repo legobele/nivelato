@@ -6,8 +6,7 @@
 <title>Nivelato · Soporte (equipo)</title>
 <meta name="description" content="Soporte remoto de Nivelato (equipo): sesiones de asistencia con código de un solo uso para ayudar a compañías en vivo.">
 <meta name="robots" content="noindex, nofollow">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
   :root{ --niv-bg:#0e0e10; --niv-surface:#17171a; --niv-surface-2:#1e1e22;
     --niv-border-soft:rgba(255,255,255,0.14); --niv-text:#f5f5f7; --niv-text-dim:#a7a7ad;
@@ -38,6 +37,7 @@
   .hidden{display:none!important}
   a{color:var(--niv-amber)}
 </style>
+<link rel="stylesheet" href="../niv-minimal.css?v=1">
 </head>
 <body>
 <div class="wrap">
@@ -173,6 +173,5 @@ $('btnGen').addEventListener('click', async () => {
   $('btnGen').disabled = false;
 });
 </script>
-<script src="/press-yaoi.js" defer></script>
 </body>
 </html>

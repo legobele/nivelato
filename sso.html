@@ -10,7 +10,7 @@
 <title>Nivelato - Acceso SSO</title>
 <meta name="description" content="Acceso SSO de Nivelato para compañías con proveedor de identidad propio: inicia sesión con las credenciales de tu organización.">
 <meta name="robots" content="noindex, nofollow">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   body {
@@ -86,6 +86,7 @@
 <meta name="theme-color" content="#121212" />
 <link rel="manifest" href="manifest.json" />
 
+<link rel="stylesheet" href="niv-minimal.css?v=3">
 </head>
 <body>
 <div class="card" data-envmark-card>
@@ -268,6 +269,5 @@ window.signIn = async () => {
 };
 } // end legacy redirect_uri flow
 </script>
-<script src="./press-yaoi.js"></script>
 </body>
 </html>

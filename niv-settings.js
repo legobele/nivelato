@@ -117,7 +117,7 @@
  *    :26, read :31, written :126, removed :131): a full Firebase web
  *    config JSON. Too big for a cookie, per-device by design, and it
  *    must never ride along on every request. Stays localStorage.
- * 12. Wizard draft 'nivelato_wizard_draft_v1' (adhd.js:210, written
+ * 12. Wizard draft 'nivelato_wizard_draft_v1' (wizard.js:210, written
  *    :232-236, read :243, removed :270): in-progress form data, can
  *    embed a photo data URL. Data, not a setting; far over cookie size.
  * 13. Used-accounts picker 'nivelato_used_accounts' (login.html:1244,

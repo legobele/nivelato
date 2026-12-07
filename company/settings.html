@@ -6,17 +6,17 @@
 <script>
 try{var c='; '+document.cookie;var cm=c.match(/; niv-compact-sidebar=([01])(?:;|$)/);if(cm&&cm[1]==='1')document.documentElement.classList.add('niv-compact');var lm=c.match(/; nivelato-login-lang=(es|en)(?:;|$)/);if(lm)document.documentElement.lang=lm[1];}catch(e){}
 </script>
-<script src="../niv-settings.js"></script>
-<script src="../modules/shell-bridge.js"></script>
+<script src="niv-settings.js"></script>
+<script src="modules/shell-bridge.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="theme-color" content="#050505" />
-<link rel="manifest" href="../manifest.json" />
+<link rel="manifest" href="manifest.json" />
 <title>Nivelato - Ajustes de la compañía</title>
 <meta name="description" content="Ajustes de la compañía en Nivelato: datos del taller, miembros, roles y configuración compartida de medición y cotización.">
 <meta name="robots" content="noindex, nofollow">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="../autism.css" />
-<link rel="stylesheet" href="../niv-dark.css" />
+<link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="app.css" />
+<link rel="stylesheet" href="niv-dark.css" />
 <style>
   /* Layout only: the shell sidebar mount point. All surfaces and controls
      come from the niv-dark.css settings kit; no page-private colors here. */
@@ -63,6 +63,27 @@ try{var c='; '+document.cookie;var cm=c.match(/; niv-compact-sidebar=([01])(?:;|
   .co-loading { color: var(--niv-text-dim); font-size: 13px; }
   html, body { overflow-y: auto !important; }
 </style>
+<link rel="stylesheet" href="niv-minimal.css?v=2">
+<style>
+.niv-prose-setup{max-width:34ch;margin:12px 0 40px}
+.ps-p{font-size:1.6rem;line-height:1.9;color:#a8a8a8;margin:0 0 20px}
+.ps-slide,.ps-slide .ps-p{display:inline}.ps-slide[hidden]{display:none}.ps-slide .ps-p::after{content:' '}.ps-actions{display:none!important}#co-prose{margin-bottom:28px}
+.ps-p input{max-width:100%;font:inherit;color:#ededed!important;background:transparent!important;border:0!important;border-bottom:1px solid #666!important;border-radius:0!important;width:9em;padding:0 2px!important;outline:0}
+.ps-p input.ps-s{width:3.2em;text-align:center}
+.ps-p input:focus{border-bottom-color:#ededed!important}
+.ps-actions{display:flex;gap:28px}
+.ps-btn{font:inherit;font-size:1.1rem;color:#ededed!important;background:transparent!important;border:0!important;border-bottom:1px solid #ededed!important;padding:4px 0!important;cursor:pointer}
+.ps-btn.ps-dim{color:#a8a8a8!important;border-bottom-color:#2a2a2a!important}
+.ps-status{min-height:1.4em;margin:18px 0 0;color:#a8a8a8}
+.ps-status.err{color:#d46a6a}
+.ps-more{margin:36px 0 0;font-size:.95rem}
+.ps-more a{color:#a8a8a8;text-decoration:underline;text-decoration-color:#444}
+body.co-guided:not(.co-classic) .settings-layout,body.co-guided:not(.co-classic) .niv-page-sub{display:none!important}
+</style>
+<style id="no-taglines">
+/* no descriptive taglines under headings; denied/error notices stay */
+.niv-card-desc:not(#ov-denied-desc):not([data-i18n="deniedDesc"]),.niv-page-sub:not(#ov-sub){display:none!important}
+</style>
 </head>
 <body>
 <button type="button" class="niv-mobile-nav-toggle" id="niv-mobile-nav-toggle" aria-expanded="false" aria-controls="chrome-sidebar"><span aria-hidden="true">&#9776;</span><span data-i18n="mobileNav">Navegación</span></button>
@@ -79,6 +100,18 @@ try{var c='; '+document.cookie;var cm=c.match(/; niv-compact-sidebar=([01])(?:;|
   <!-- m38: the form stays hidden until auth resolves and the
        userManagement gate passes; no fully enabled form pre-auth. -->
   <div id="company-area" style="display:none;">
+  <div id="co-prose" class="niv-prose-setup" hidden>
+    <div class="ps-slide" data-slide="1">
+      <p class="ps-p"><span data-es="Tu compañía se llama " data-en="Your company is called "></span><input id="ps-name" type="text" autocomplete="off" aria-label="Company name" /><span>.</span></p>
+      <div class="ps-actions"><button type="button" id="ps-save-name" class="ps-btn" data-es="Guardar" data-en="Save"></button><button type="button" id="ps-next" class="ps-btn ps-dim" data-es="Siguiente" data-en="Next"></button></div>
+    </div>
+    <div class="ps-slide" data-slide="2" hidden>
+      <p class="ps-p"><span data-es="Las cotizaciones empiezan con " data-en="Quotes start with "></span><input id="ps-prefijo" type="text" class="ps-s" autocomplete="off" aria-label="Quote prefix" /><span data-es=", suman " data-en=", add "></span><input id="ps-ivu" type="number" step="0.1" min="0" class="ps-s" aria-label="Tax percent" /><span data-es="% de IVU y valen por " data-en="% IVU and stay valid for "></span><input id="ps-validez" type="number" step="1" min="1" class="ps-s" aria-label="Validity days" /><span data-es=" días." data-en=" days."></span></p>
+      <div class="ps-actions"><button type="button" id="ps-back" class="ps-btn ps-dim" data-es="Atrás" data-en="Back"></button><button type="button" id="ps-save-quote" class="ps-btn" data-es="Guardar" data-en="Save"></button></div>
+    </div>
+    <p class="ps-status" id="ps-status" aria-live="polite"></p>
+    <p class="ps-more"><a href="#" id="ps-toggle" data-es="Ver todos los ajustes (seguridad, permisos, 2FA)" data-en="Show all settings (security, permissions, 2FA)"></a></p>
+  </div>
   <div class="settings-layout">
   <aside class="co-settings-sidebar" aria-label="Ajustes">
     <nav class="niv-nav">
@@ -224,14 +257,14 @@ try{var c='; '+document.cookie;var cm=c.match(/; niv-compact-sidebar=([01])(?:;|
 </script>
 <!-- Referrer-aware Back: owned by nav-referrer.js (loaded below), which consumes for this page under its /company/settings entry: its own one-shot key, its allowlist, .niv-btn-back. -->
 <script type="module">
-import { auth, db, centralFunctions } from '../firebase-config.js';
+import { auth, db, centralFunctions } from './firebase-config.js';
 import { httpsCallable } from "https://www.gstatic.com/firebasejs/10.11.0/firebase-functions.js";
 const approveMemberFn = httpsCallable(centralFunctions, 'approveMember');
 import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.11.0/firebase-auth.js";
 import { getDoc, doc, setDoc, updateDoc, collection, query, where, getDocs, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.11.0/firebase-firestore.js";
-import { makePermChecker } from '../permissions.js';
-import { PERM_DEFS, orgHasQuotes } from '../permissions.js';
-import { ensureFlowClaims } from '../geo.js';
+import { makePermChecker } from './permissions.js';
+import { PERM_DEFS, orgHasQuotes } from './permissions.js';
+import { ensureFlowClaims } from './geo.js';
 
 /* ------------------------------------------------------------------
    Localization at the USER level: page chrome resolves from
@@ -459,11 +492,10 @@ window.saveQuoteSettings = async () => {
     if (!Number.isFinite(tasa) || tasa < 0) { coStatus('co-quote-status', 'err', t('ivuErr')); return; }
     if (!Number.isFinite(validez) || validez < 1) { coStatus('co-quote-status', 'err', t('validityErr')); return; }
     // notación de puntos: no pisa otros campos que pueda tener ajustes
-    await updateDoc(doc(db, 'companies', _companyOrgId), {
-      'ajustes.prefijoFolio': prefijo,
-      'ajustes.tasaIVU': tasa,
-      'ajustes.validezDias': validez,
-    });
+    // merge-set: works whether or not the companies doc exists yet
+    await setDoc(doc(db, 'companies', _companyOrgId), {
+      ajustes: { prefijoFolio: prefijo, tasaIVU: tasa, validezDias: validez },
+    }, { merge: true });
     coStatus('co-quote-status', 'ok', t('quoteSaved'));
   } catch (e) {
     coStatus('co-quote-status', 'err', t('quoteSaveErr') + (e.message || t('unknownErr')));
@@ -763,6 +795,44 @@ onAuthStateChanged(auth, async (user) => {
     });
   })();
 </script>
-<script src="../nav-referrer.js"></script>
+<script src="nav-referrer.js"></script>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  function lang(){try{if(window.NivSettings&&NivSettings.getLang)return NivSettings.getLang()}catch(e){}return localStorage.getItem('nivelato-login-lang')==='en'?'en':'es'}
+  function text(){var l=lang();document.querySelectorAll('#co-prose [data-es]').forEach(function(n){n.textContent=n.getAttribute('data-'+l)})}
+  var inited=false;
+  function init(){
+    var area=$('company-area'),pr=$('co-prose');
+    if(!area||area.style.display==='none'||!$('co-name').value||inited)return;
+    inited=true;pr.hidden=false;document.body.classList.add('co-guided');text();
+    var owner=!$('co-name').disabled&&!$('btn-co-profile-save').disabled;
+    $('ps-name').value=$('co-name').value;
+    var fit=function(){var n=$('ps-name');n.style.width=Math.max(8,n.value.length+2)+'ch'};fit();$('ps-name').addEventListener('input',fit);
+    var hasQ=$('card-quote-settings').style.display!=='none';
+    $('ps-prefijo').value=$('co-prefijo').value;
+    $('ps-ivu').value=Math.round(Number($('co-tasaivu').value||0)*1000)/10;
+    $('ps-validez').value=$('co-validez').value;
+    
+    if(!owner){['ps-name','ps-prefijo','ps-ivu','ps-validez'].forEach(function(i){$(i).disabled=true});$('ps-save-name').hidden=true;$('ps-save-quote').hidden=true}
+    $('ps-next').hidden=true;$('ps-back').hidden=true;if(hasQ)pr.querySelector('[data-slide="2"]').hidden=false;
+    function show(n){pr.querySelectorAll('.ps-slide').forEach(function(d){d.hidden=d.getAttribute('data-slide')!==String(n)});$('ps-status').textContent=''}
+    function done(id,after){var src=$(id);var tries=0;var iv=setInterval(function(){tries++;var m=src.textContent.trim();if(m||tries>30){clearInterval(iv);var st=$('ps-status');st.textContent=m;st.className='ps-status'+(src.className.indexOf('err')>-1?' err':'');if(after)after()}},200)}
+    
+    $('ps-save-name').onclick=function(){$('co-name').value=$('ps-name').value;$('co-profile-status').textContent='';window.saveCompanyProfile();done('co-profile-status')};
+    $('ps-save-quote').onclick=function(){$('co-prefijo').value=$('ps-prefijo').value;$('co-tasaivu').value=String(Number($('ps-ivu').value)/100);$('co-validez').value=$('ps-validez').value;$('co-quote-status').textContent='';window.saveQuoteSettings();done('co-quote-status')};
+    ['ps-name'].forEach(function(i){$(i).addEventListener('change',function(){$('ps-save-name').click()})});
+    ['ps-prefijo','ps-ivu','ps-validez'].forEach(function(i){$(i).addEventListener('change',function(){$('ps-save-quote').click()})});
+    ['ps-name','ps-prefijo','ps-ivu','ps-validez'].forEach(function(i){$(i).addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();$(i).blur()}})});
+    $('ps-toggle').onclick=function(e){e.preventDefault();document.body.classList.toggle('co-classic')};
+    window.addEventListener('niv:lang',text);
+    var syncN=0,syncT=setInterval(function(){syncN++;if(syncN>40){clearInterval(syncT);return}
+      [['ps-prefijo','co-prefijo'],['ps-validez','co-validez']].forEach(function(m){if(document.activeElement!==$(m[0])&&$(m[1]).value&&$(m[0]).value!==$(m[1]).value)$(m[0]).value=$(m[1]).value});
+      if(document.activeElement!==$('ps-ivu')&&$('co-tasaivu').value!==''){var v=Math.round(Number($('co-tasaivu').value)*1000)/10;if(Number($('ps-ivu').value)!==v)$('ps-ivu').value=v}
+    },500);
+  }
+  var t=setInterval(function(){init();if(inited)clearInterval(t)},400);
+})();
+</script>
 </body>
 </html>

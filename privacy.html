@@ -11,8 +11,7 @@
 <link rel="icon" href="icon-192.png" />
 <link rel="manifest" href="manifest.json" />
 <link rel="stylesheet" href="niv-dark.css" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
   * { box-sizing: border-box; }
   body { font-family: 'Inter', system-ui, sans-serif; margin: 0; background: var(--niv-bg); color: var(--niv-text); line-height: 1.65; }
@@ -30,6 +29,7 @@
   .card { background: var(--niv-surface); border: 1px solid var(--niv-border); border-radius: var(--niv-radius); padding: 20px 22px; }
 </style>
 <link rel="stylesheet" href="./qgc-theme.css">
+<link rel="stylesheet" href="niv-minimal.css?v=3">
 </head>
 <body>
 <header>
@@ -103,7 +103,6 @@
     <p class="updated" data-i18n="updated">Última actualización: 30 de septiembre de 2026.</p>
   </div>
 </main>
-<script src="./press-yaoi.js"></script>
 <script>
 const I18N = {
   en: {
@@ -111,7 +110,7 @@ const I18N = {
   "header.h1": "Nivelato — Privacy Policy",
   "header.sub": "What data the app collects, why, and how it is handled.",
   "back": "← Help Center",
-  "intro": "Nivelato is a mobile measurement tool. This document describes what data the app collects, why, and how it is handled.",
+  "intro": "Nivelato is a web app for field measurement. This document describes what data the app collects, why, and how it is handled.",
   "s1.h2": "1. Data collected",
   "s1.li1": "<strong>Measurements (jobs):</strong> yes, main function: saving field measurements. Stored in Firebase, linked to your account.",
   "s1.li2": "<strong>Email:</strong> yes (when creating an account), account identity, device linking.",

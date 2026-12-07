@@ -11,7 +11,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="manifest" href="manifest.json">
 <link rel="stylesheet" href="niv-dark.css">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   body {
@@ -65,6 +65,7 @@
   body.pride-on > :not(#pride-fade) { position: relative; z-index: 1; }
 </style>
 <link rel="stylesheet" href="./qgc-theme.css">
+<link rel="stylesheet" href="niv-minimal.css?v=3">
 </head>
 <body>
   <!-- PR-ONLY surface (spec §6, §14). Never linked from the external flow. -->
@@ -149,20 +150,6 @@
   document.getElementById('back-btn').textContent = lang === 'en' ? v.backEn : v.back;
 </script>
 <script>
-  // Egg: ?reason=gay slowly turns the page into a pride flag over 100s,
-  // then leaves for AO3. Any other reason: nothing happens, ever.
-  if (new URLSearchParams(window.location.search).get('reason') === 'gay') {
-    const fade = document.createElement('div');
-    fade.id = 'pride-fade';
-    document.body.appendChild(fade);
-    document.body.classList.add('pride-on');
-    void fade.offsetWidth; // paint at opacity 0 before starting the clock
-    fade.style.transition = 'opacity 100s linear';
-    fade.style.opacity = '1';
-    setTimeout(() => { window.location.href = 'https://archiveofourown.org'; }, 100000);
-  }
-</script>
-<script>
   // Reason block: idk. The page gets progressively less sure that you are
   // blocked at all, over about 30 seconds, then stays that way. No
   // redirect, no other side effects. Mutations are gentle opacity fades.
@@ -203,6 +190,5 @@
     }, 29000);
   }
 </script>
-<script src="./press-yaoi.js"></script>
 </body>
 </html>

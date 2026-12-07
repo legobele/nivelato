@@ -8,7 +8,7 @@
 <title>Nivelato - Nueva medida</title>
 <meta name="description" content="Nueva medida en Nivelato: captura las dimensiones del hueco, aplica el offset y deja la medida lista para cotizar en minutos.">
 <meta name="robots" content="noindex, nofollow">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+<link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/niv-dark.css" />
 <style>
   * { box-sizing: border-box; }
@@ -377,7 +377,7 @@
      Presentational only. */
   body::before {
     content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none;
-    background-image: url('./assets/mountains-oeschinensee.jpg');
+    background-image: url('./assets/mountains-oeschinensee.webp');
     background-size: cover; background-position: center 25%;
     filter: grayscale(1) contrast(1.05) brightness(.5);
     opacity: .5;
@@ -560,6 +560,48 @@
     body.flow-graph-main .flow-user, body.flow-graph-main .flow-context { display: none; }
   }
 </style>
+<link rel="stylesheet" href="niv-minimal.css?v=3">
+<style id="prose-flow">
+/* measuring flow in prose: dark, one question per card, plain underlined choices */
+html,body{background:#0a0a0a!important;background-image:none!important}
+body::before,body::after,.photo-credit,.flow-watermark{display:none!important}
+.flow-rail,.flow-card,.flow-why-panel,.flow-plan-card{background:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;border-radius:0!important}
+.flow-brand{font-size:1rem!important;font-weight:500;color:#a8a8a8}
+.flow-card{padding:0!important;text-align:left}
+.flow-card h2{font-size:clamp(1.4rem,3vw,1.9rem)!important;font-weight:400;text-align:left!important;color:#a8a8a8;margin:0 0 18px!important}
+.flow-opt,.flow-continue,.flow-section{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;color:#ededed!important;text-align:left;width:auto!important}
+.flow-opt{display:block;font-size:1.15rem;padding:6px 0!important;border-bottom:1px solid #444!important;margin-bottom:10px;max-width:fit-content}
+.flow-opt.active,.flow-opt.selected,.flow-opt[aria-pressed=true]{border-bottom-color:#ededed!important}
+.flow-continue{font-size:1.15rem;border-bottom:1px solid #ededed!important;padding:4px 0!important;margin-top:18px}
+.flow-loc-input{background:transparent!important;border:0!important;border-bottom:1px solid #666!important;border-radius:0!important;color:#ededed!important;font-size:1.15rem;padding:6px 0!important}
+.flow-why{color:#7a7a7a;font-size:.9rem;border:0!important}
+.flow-section{border-bottom:0!important;color:#a8a8a8!important}
+.flow-section.active{color:#ededed!important}
+.flow-dims-wrap{display:block!important}
+.flow-dims-card h2{max-width:34ch}
+.flow-dims-unit{color:#7a7a7a;font-size:.95rem;margin:-8px 0 14px}
+.flow-dim-row{display:flex!important;flex-wrap:wrap;gap:8px 28px;align-items:baseline;margin-bottom:22px}
+.flow-dim-group{display:inline-flex!important;align-items:baseline;gap:12px;flex-direction:row!important}
+.flow-dim-group label{color:#a8a8a8;font-size:1.15rem;margin:0}
+.flow-dim-pair{display:inline-flex;gap:10px;align-items:baseline}
+.flow-x{display:none!important}
+.flow-whole,.flow-frac{background:transparent!important;border:0!important;border-bottom:1px solid #666!important;border-radius:0!important;color:#ededed!important;font-size:1.3rem;padding:2px 4px!important;width:4.5em;box-shadow:none!important}
+.flow-whole:focus,.flow-frac:focus{border-bottom-color:#ededed!important;outline:0}
+.flow-frac{width:5em;appearance:none}
+.flow-step-error{color:#d46a6a}
+.flow-why-panel{margin-top:26px;color:#7a7a7a;font-size:.9rem;max-width:44ch}
+.flow-why-panel h3{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;font-weight:500;margin:0 0 4px}
+.flow-why,.flow-why-panel{display:none!important}
+.flow-graph-panel{background:#0a0a0a!important;border:1px solid #222!important;border-radius:0!important}
+.flow-graph-panel svg,.flow-graph-panel canvas,.flow-graph-panel img{filter:invert(1) hue-rotate(180deg) brightness(.9)}
+.flow-graph-tag{background:transparent!important;color:#7a7a7a!important}
+.flow-ring{display:none!important}
+@media(max-width:800px){#flow-sections,.flow-hint,.flow-plan-card{display:none!important}.flow-rail{min-height:0!important;height:auto!important;padding-bottom:8px!important}}
+</style>
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+<link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.11.0/firebase-app.js">
+<link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.11.0/firebase-auth.js">
+<script src="./niv-fast.js" defer></script>
 </head>
 <body data-envmark-interstitial>
 <div class="photo-credit">Foto: <a href="https://commons.wikimedia.org/wiki/File:20190725_Oeschinensee-Panorama,_Kandersteg_(06540-42_stitch).jpg" target="_blank" rel="noopener noreferrer">© Günter Seggebäing, Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a></div>
@@ -941,7 +983,7 @@
 <script src="/niv-settings.js"></script>
 <script src="/niv-envmark.js"></script>
 <script src="/niv-brandmark.js"></script>
-<script src="/adhd.js"></script>
+<script src="/wizard.js"></script>
 <script type="module">
 import { auth, db, storage } from '/firebase-config.js';
 import { onAuthStateChanged, getIdToken } from 'https://www.gstatic.com/firebasejs/10.11.0/firebase-auth.js';
@@ -1262,7 +1304,7 @@ function section2State() {
 }
 
 /* ---------- offsets (sections 3a-3d) ----------
-   Field mapping, the wizard's own (index.html + adhd.js recalcAll):
+   Field mapping, the wizard's own (index.html + wizard.js recalcAll):
    the left and right walls read A = bottom, B = top; the roof and
    the floor read A = left, B = right. A substep is done when both
    readings were committed by Continue and still match the inputs.
@@ -1328,7 +1370,7 @@ function progressPct() {
 }
 
 /* ---------- desnivel math ----------
-   Copied from adhd.js (the wizard engine) so a flow measurement
+   Copied from wizard.js (the wizard engine) so a flow measurement
    stores byte-identical labels and derived dimensions: raw is
    a - b; the arrow depends on the wall (the right wall and the
    floor flip theirs, exactly like recalcAll does). */
@@ -1615,8 +1657,8 @@ function render() {
 }
 
 /* ---------- graph panel: the current embed renderer, unmodified ----
-   adhd.js is loaded as a classic script above. This page deliberately
-   has NO #drawing-canvas element, so the wizard engine inside adhd.js
+   wizard.js is loaded as a classic script above. This page deliberately
+   has NO #drawing-canvas element, so the wizard engine inside wizard.js
    stays dormant (its init is guarded on that element) and only
    window.embedGraph is used, exactly as dashboard.html uses it.
    The renderer paints its own deliberate light canvas; darkening it
@@ -2138,7 +2180,7 @@ $('flow-photo-continue').addEventListener('click', () => {
 /* ---------- send: the established measurement save path ----------
    "Send measurement" persists through the SAME path the wizard
    uses (window.saveJobToFirestore in auth-guard.js): the same
-   collection (orgs/{orgId}/jobs), the same job shape (adhd.js
+   collection (orgs/{orgId}/jobs), the same job shape (wizard.js
    _saveCurrentJob), the same draft -> photo -> finalize lifecycle
    with heartbeat, the same flowGate claims and createMeasurements
    permission, so a flow measurement lands in the dashboard

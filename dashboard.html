@@ -30,14 +30,12 @@
 <meta name="description" content="Panel de Nivelato: proyectos, clientes y medidas de campo de tu taller de cristales en un solo lugar, sincronizado con tu compañía.">
 <meta name="robots" content="noindex, nofollow">
 <script>
-console.log("%c🦀 nivelato: the measurements are leveled, the whimsy is load-bearing.", "color:#f5a524;font-weight:bold;");console.log('nivelato v1.0.0 - commit 68fe412')</script>
+console.log('nivelato v1.0.0 - commit 68fe412')</script>
 <script type="module" src="firebase-config.js"></script>
-<script src="./adhd.js?v=3"></script>
-<script type="module" src="gay.js"></script>
+<script src="./wizard.js?v=3"></script>
 <script type="module" src="account-selector.js"></script>
 <script type="module" src="niv-switcher.js"></script>
-<script type="module" src="grass.js"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+<link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="niv-dark.css?v=3" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -61,11 +59,6 @@ console.log("%c🦀 nivelato: the measurements are leveled, the whimsy is load-b
     .btn-logout:hover { color: #c92a2a; }
 
     /* ESTRADIOL INDICATOR */
-    #estradiol-indicator { display: none; font-size: 0.65rem; font-weight: 600; color: #e64980; background: #fce4ec; padding: 2px 7px; border-radius: 10px; margin-left: 6px; vertical-align: middle; }
-    .estradiol-mode #estradiol-indicator { display: inline-block; }
-    .estradiol-mode .header-logo { color: #e64980; }
-    .estradiol-mode .org-badge { background: #fce4ec; color: #e64980; border-color: #e64980; }
-    .estradiol-mode #btn-new-measure { background: #e64980 !important; }
 
     /* ITALIANO MODE (type "nivelato") */
     .italiano-mode .stat-num { color: #008c45; }
@@ -690,8 +683,6 @@ console.log("%c🦀 nivelato: the measurements are leveled, the whimsy is load-b
   .niv-user-circle.assigned { border-color: var(--niv-green); color: var(--niv-text); }
 
   /* easter egg modes on dark */
-  .estradiol-mode .niv-company-name { color: #e64980; }
-  .estradiol-mode #estradiol-indicator { display: inline-block; }
   .italiano-mode .stat-num { color: #4ade80; }
   .italiano-mode .niv-company-name {
     background: linear-gradient(90deg, #22c55e 0%, #22c55e 33%, #ffffff 33%, #ffffff 66%, #ef4444 66%, #ef4444 100%);
@@ -1573,6 +1564,37 @@ body.has-sidebar main h1 {
   .niv-hud-label { font-size: 0.62rem; letter-spacing: 0.1em; }
 }
 </style>
+<link rel="stylesheet" href="niv-minimal.css?v=3">
+<style id="prose-home">
+/* dashboard home as prose: the sentence leads, lists are plain lines */
+#view-home:not([style*="display: none"]){display:block!important;max-width:760px}
+#view-home>.home-title-row,#view-home>#home-subtitle,#view-home>.niv-stats-row,#view-home #home-customize-btn{display:none!important}
+#view-home .niv-prose{margin-bottom:34px}
+#view-home>[data-widget]{margin:0 0 30px!important}
+#view-home .niv-card,#view-home .join-code-card,#view-home .home-qr-card{border:0!important;border-radius:0!important;background:transparent!important;padding:0!important;box-shadow:none!important}
+#view-home .niv-card-title{font-size:.8rem!important;font-weight:500!important;letter-spacing:.14em;text-transform:uppercase;color:#7a7a7a!important;margin-bottom:6px!important}
+#view-home .niv-panel-empty{color:#7a7a7a;font-size:1rem;padding:0!important}
+#view-home .niv-home-actions{display:flex;gap:26px;flex-wrap:wrap}
+#view-home .niv-btn-pill,#view-home .home-qr-email-toggle,#view-home .home-enroll button{background:transparent!important;border:0!important;border-bottom:1px solid #666!important;border-radius:0!important;color:#ededed!important;padding:2px 0!important;font:inherit;font-size:1rem;width:auto;cursor:pointer}
+#view-home .home-enroll input{background:transparent!important;border:0!important;border-bottom:1px solid #666!important;border-radius:0!important;color:#ededed!important}
+#view-home .niv-home-row{border:0!important;background:transparent!important;padding:3px 0!important}
+#view-measures #measures-hudstrip,#view-measures #tl-legend{display:none!important}
+#view-measures .join-code-card{background:transparent!important;border:0!important;padding:0!important;display:flex;gap:14px;align-items:baseline;flex-wrap:wrap}
+#view-measures .join-code-code{font-size:1rem!important;letter-spacing:.06em}
+#view-measures #btn-new-measure{background:transparent!important;border:0!important;border-bottom:1px solid #ededed!important;border-radius:0!important;color:#ededed!important}
+#view-measures .measures-head h1,#view-measures #measures-title{font-weight:400!important}
+#dash-subtitle,#notif-subtitle,#pl-subtitle,#qt-subtitle{display:none!important}
+#view-home .home-qr-card,#view-home .home-workshop-qr,#view-home .home-enroll{text-align:left!important;align-items:flex-start!important;max-width:none!important;width:auto!important;margin:0!important}
+#view-home .home-workshop-qr-title{text-align:left!important;font-size:.8rem!important;letter-spacing:.14em;text-transform:uppercase;font-weight:500!important;color:#7a7a7a!important}
+#view-home .home-qr-card{display:flex;flex-direction:column;gap:8px}
+#view-home .tile-qr-placeholder{display:none!important}
+#view-home .home-qr-email-toggle{align-self:flex-start}
+</style>
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+<link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.11.0/firebase-app.js">
+<link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.11.0/firebase-auth.js">
+<link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.11.0/firebase-firestore.js">
+<script src="./niv-fast.js" defer></script>
 </head>
 <body class="has-sidebar" data-envmark-interstitial>
 <div id="niv-auth-veil" aria-hidden="true"><div class="niv-auth-veil-spin"></div></div>
@@ -1598,7 +1620,7 @@ body.has-sidebar main h1 {
   <div class="niv-panel-topzone">
   <div class="niv-panel-head" id="niv-panel-head" onclick="openCompanyDialog(event)" style="cursor:pointer" title="Ajustes de la empresa" tabindex="0" role="button" aria-haspopup="menu" aria-expanded="false">
     <div class="niv-company-avatar" id="sidebar-avatar">N</div>
-    <div class="niv-company-name" id="org-name-badge">…<span id="estradiol-indicator">E2</span></div>
+    <div class="niv-company-name" id="org-name-badge">…</div>
     <button class="niv-panel-collapse" id="niv-panel-collapse" title="Colapsar" aria-label="Colapsar">‹</button>
   <div class="niv-company-pop" id="niv-company-menu" style="display:none" role="menu">
     <div class="niv-company-pop-title" id="company-menu-title">Empresa</div>
@@ -1772,6 +1794,7 @@ try {
     <button type="button" class="niv-btn-pill" id="home-customize-btn" style="margin-left:auto;" onclick="window._homeWidgetsToggleEdit()">Personalizar</button>
   </div>
   <div class="subtitle" id="home-subtitle"></div>
+  <p id="niv-prose-home" class="niv-prose" aria-live="polite"></p>
   <div class="niv-stats-row" data-widget="stats">
     <div class="stat-card"><div class="stat-num" id="home-stat-projects"><span class="niv-skel" aria-hidden="true"></span></div><div class="stat-label" id="home-stat-projects-label">Proyectos</div></div>
     <div class="stat-card"><div class="stat-num" id="home-stat-total"><span class="niv-skel" aria-hidden="true"></span></div><div class="stat-label" id="home-stat-total-label">Medidas totales</div></div>
@@ -2323,7 +2346,7 @@ const _graphDataFor = (job) => {
   return data;
 };
 
-// ─── Per-order graph: the MAIN APP renderer (adhd.js static-image graph),
+// ─── Per-order graph: the MAIN APP renderer (wizard.js static-image graph),
 // fed from the job payload through its documented host seam: readVal()
 // checks window._embedData before the DOM inputs, and recalcAll() then
 // recomputes the core `results` from it, so no wizard form is needed and
@@ -2332,7 +2355,7 @@ const _graphDataFor = (job) => {
 // fed as magnitude on the b-side key and 0 on the a-side key. Stored-label
 // sign conventions (what saveJob writes): paredIzq raw>0 = '→',
 // paredDer raw>0 = '←', techo raw>0 = '↓', piso raw>0 = '↑'. Magnitudes
-// come from adhd.js's own parseLabelValue. (founder order 2026-10-28:
+// come from wizard.js's own parseLabelValue. (founder order 2026-10-28:
 // dashboard per-order views use the main-app graph, not embedGraph.)
 const _graphPair = (label, posArrow, negArrow) => {
   const m = label ? Math.abs(parseLabelValue(label) || 0) : 0;
@@ -2555,7 +2578,7 @@ function trapTabWithin(container, e) {
 
 // Upgrade modal for free-tier accounts. NOT a wall: free accounts use the
 // dashboard normally and open this only when they choose to upgrade. The
-// QR deep-links into the Android app, where the purchase options pop up;
+// QR deep-links into the app, where the purchase options pop up;
 // scanning it also links the phone to this account and sets the home
 // region if unset (redeemUpgradeLink, server-side). The QR itself is
 // rendered by createUpgradeLink and encodes the boarded deep link
@@ -2924,7 +2947,7 @@ let currentUser;
       const _ub = document.getElementById('btn-upgrade-plan');
       if (_ub) _ub.style.display = 'block';
       const _fb = document.getElementById('tier-badge');
-      if (_fb) { _fb.style.display = 'inline-block'; _fb.textContent = 'Gratis'; }
+      if (_fb) { _fb.style.display = 'inline-block'; _fb.textContent = (document.cookie.match(/lang=es/) || (!document.cookie.match(/lang=en/) && /^es/i.test(navigator.language))) ? 'Gratis' : 'Free'; }
       watchTierForUpgrade(user.uid);
     }
     if (_tier === 'pro' && !_isQgcOrg) {
@@ -2956,7 +2979,7 @@ let currentUser;
     if (btnQ && hasQuotes) btnQ.style.display = 'block';
     const orgDoc = await getDoc(doc(db, 'orgs', orgId));
     const orgName = orgDoc.data()?.name || orgId;
-    document.getElementById('org-name-badge').innerHTML = escapeHtml(orgName) + '<span id="estradiol-indicator">E2</span>';
+    document.getElementById('org-name-badge').innerHTML = escapeHtml(orgName);
     // sidebar: company avatar initials + Users link for managers
     const _av = document.getElementById('sidebar-avatar');
     if (_av) {
@@ -2970,7 +2993,7 @@ let currentUser;
     _paintAccountCard(user, userData);
     window._currentOrgId = orgId;
     loadProjects();
-    document.getElementById('dash-subtitle').textContent = `${orgName} · ${_can('userManagement') ? 'Administrador' : (hasQuotes ? 'Cotizaciones' : 'Medidas')}`;
+    document.getElementById('dash-subtitle').textContent = `${orgName} · ${_can('userManagement') ? L('Administrador', 'Admin') : (hasQuotes ? L('Cotizaciones', 'Quotes') : L('Medidas', 'Measurements'))}`;
     // show join code only for user management (la tarjeta vive en
     // Medidas y en el Panel: ambas copias se pueblan a la vez)
     if (_can('userManagement')) {
@@ -3534,7 +3557,7 @@ let currentUser;
     ['p_A', 'edit-m-p-a'],   ['p_B', 'edit-m-p-b'],
   ];
 
-  // Recalcula hueco/desniveles/paredes EXACTO como el wizard (adhd.js
+  // Recalcula hueco/desniveles/paredes EXACTO como el wizard (wizard.js
   // recalcAll): usa las propias funciones del wizard, ya cargadas en esta
   // página como script clásico. Nunca inventa valores: solo deriva de lo
   // que el usuario midió.
@@ -6669,6 +6692,64 @@ let currentUser;
     place(false);
   })();
 
+
+  // ---- Panel en prosa (PPwL): una frase con datos reales y enlaces ----
+  window._nivGoCustomers = () => {
+    document.body.classList.add('nav-open');
+    const el = document.getElementById('niv-panel-customers');
+    if (el && el.parentElement) {
+      el.parentElement.style.display = '';
+      el.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    }
+    const rc = document.getElementById('home-customers');
+    if (rc) rc.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  };
+  window._nivProseHome = (n, orgName) => {
+    window._nivLastN = n;
+    const el = document.getElementById('niv-prose-home'); if (!el) return;
+    const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+    const name = (document.getElementById('niv-account-name')?.textContent || '').trim();
+    const co = orgName && orgName !== '…' ? orgName : '';
+    const a = (js, t) => `<a href="#" onclick="${js};return false">${esc(t)}</a>`;
+    const _pre = '';
+    const go = (u, t) => `<a href="${_pre}${u}">${esc(t)}</a>`;
+    const en = L('', 'x') === 'x';
+    const who = name ? `<b>${esc(name)}</b>` : L('Tú', 'You');
+    const at = co ? (en ? ` at <b>${esc(co)}</b>` : ` en <b>${esc(co)}</b>`) : '';
+    const cnt = en
+      ? `${name ? 'has' : 'have'} made <b>${n}</b> new measurement${n === 1 ? '' : 's'} <b>today</b>`
+      : `${name ? 'ha' : 'has'} hecho <b>${n}</b> ${n === 1 ? 'medida nueva' : 'medidas nuevas'} <b>hoy</b>`;
+    const owner = !!(co && window._currentUserData && window._currentUserData.role === 'owner');
+    const emp = a("window.showDashView('users')", en ? 'employees' : 'empleados');
+    const cntPl = en
+      ? `have made <b>${n}</b> new measurement${n === 1 ? '' : 's'} <b>today</b>`
+      : `han hecho <b>${n}</b> ${n === 1 ? 'medida nueva' : 'medidas nuevas'} <b>hoy</b>`;
+    const lead = owner
+      ? (en ? `<b>${esc(co)}</b>\u2019s ${emp} ${cntPl}.` : `Los ${emp} de <b>${esc(co)}</b> ${cntPl}.`)
+      : `${who}${at} ${cnt}.`;
+    const views = a("window.showDashView('measures')", en ? 'view those orders' : 'ver esas medidas');
+    const custs = a("window._nivGoCustomers()", en ? 'view the customers for them' : 'ver sus clientes');
+    const projs = a("window.openProjectTab()", en ? 'the projects' : 'los proyectos');
+    const acct = go('/account/settings', en ? 'set up your account' : 'configurar tu cuenta');
+    const comp = go('/company/settings', en ? 'your company' : 'tu empresa');
+    const pers = a("document.body.classList.add('nav-open');toggleAccountPopup(event)", en ? 'switch to your personal account' : 'cambiar a tu cuenta personal');
+    el.innerHTML = en
+      ? `${lead} You can ${views}, ${custs} or ${projs}. Or, you can ${acct} or ${comp}${'' }, or ${pers}.`
+      : `${lead} Puedes ${views}, ${custs} o ${projs}. O puedes ${acct} o ${comp}, o ${pers}.`;
+  };
+  // La frase depende del rol, el nombre y la empresa, que llegan después del primer render:
+  // se repinta cuando cambian.
+  (() => {
+    let sig = '';
+    setInterval(() => {
+      if (window._nivLastN == null) return;
+      const org = (document.getElementById('org-name-badge')?.textContent || '').trim();
+      const nm = (document.getElementById('niv-account-name')?.textContent || '').trim();
+      const role = (window._currentUserData && window._currentUserData.role) || '';
+      const k = org + '|' + nm + '|' + role;
+      if (k !== sig) { sig = k; window._nivProseHome(window._nivLastN, org); }
+    }, 1000);
+  })();
   // ---- vista Panel (home): resumen con los datos que el dashboard ya carga ----
   let _homeNotifFetchedAt = 0;
   window.renderHomeOverview = () => {
@@ -6684,6 +6765,7 @@ let currentUser;
     set('home-stat-members', String((window._orgMembers || []).length));
     const orgName = (document.getElementById('org-name-badge')?.textContent || '').replace('E2', '').trim();
     set('home-subtitle', orgName && orgName !== '…' ? orgName : '');
+    try { window._nivProseHome && window._nivProseHome(todayCount, orgName); } catch (_) {}
     const hp = document.getElementById('home-projects');
     if (hp) {
       hp.innerHTML = _projects.length
@@ -7456,8 +7538,6 @@ document.addEventListener('keydown', function(e) {
     <button class="niv-about-close" id="about-close-btn" onclick="closeAboutModal()">Cerrar</button>
   </div>
 </div>
-  <!-- the measurements are leveled. the whimsy is load-bearing. 🦀 -->
-  <script type="module" src="/crab.js"></script>
 <script>
 /* niv-select: custom dropdown for the measurement filter selects.
    The native <select> popup is the OS's (white, unstyled, 2008), so this
@@ -7723,7 +7803,6 @@ document.addEventListener('keydown', function(e) {
 })();
 </script>
 <script src="./nav-referrer.js"></script>
-<script src="./press-yaoi.js"></script>
 <script src="./niv-drag.js"></script>
 <script type="module">
   // Cross-origin session handoff for the "Nueva medida" entries: the flow

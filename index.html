@@ -15,9 +15,8 @@
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <link rel="apple-touch-icon" href="icon-192.png" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="autism.css" />
+<link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="app.css" />
 <style>
 /* Wizard validation errors (QA fix 2026-09-18) */
 .step-error{display:none;margin:12px 0 2px;padding:12px 12px;background:#ffe3e3;color:#c92a2a;border:1px solid #ffa8a8;border-radius:8px;font-size:13px;font-weight:600;line-height:1.4}
@@ -40,7 +39,7 @@
    top, the step's card below it). Also carries the token-level fixes
    for the surfaces her audit caught: the summary grid's white card,
    the validation banners' light strips, and the photo step's sticky
-   white footer (autism.css painted it var(--white) while the Neue
+   white footer (app.css painted it var(--white) while the Neue
    buttons are light-text). */
 #app-shell { flex-direction: row; }
 #wiz-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; min-height: 0; }
@@ -55,7 +54,7 @@
 #wiz-main .step-panel.active { flex: 1 1 auto; min-height: 0; overflow-y: auto; box-sizing: border-box; }
 #wiz-main .step-panel .btn-row { margin-top: auto; }
 /* v1.2.18 (defect 3): the photo step's footer pairing is pinned at this
-   layer too (the last word in the cascade), not only in autism.css:
+   layer too (the last word in the cascade), not only in app.css:
    dark surface under the light-text Back/Skip pair, identical to every
    other step's nav row, so it cannot be repainted light-on-light. */
 #wiz-main #step-6 .btn-row { background: var(--niv-surface); }
@@ -72,13 +71,13 @@
   background: var(--niv-surface); border-right: 1px solid var(--niv-border);
   padding: 20px 16px; font-family: 'Inter', system-ui, sans-serif;
 }
-.wiz-watermark { font-family: var(--niv-font-mono, 'JetBrains Mono', monospace); font-size: 11px; color: #f87171; letter-spacing: 0.04em; }
 .wiz-brand { font-family: var(--niv-font-display, 'Space Grotesk', 'Inter', sans-serif); font-size: 22px; font-weight: 700; color: var(--niv-text); }
 .wiz-context { font-size: 13px; color: var(--niv-text); line-height: 1.5; overflow-wrap: anywhere; }
 .wiz-context .dim { color: var(--niv-text-dim); }
 .wiz-progress-row { display: flex; align-items: center; gap: 12px; }
 .wiz-progress-row #progress-bar-wrap { flex: 1 1 auto; height: 6px; border-radius: 999px; overflow: hidden; }
 .wiz-progress-label { font-family: var(--niv-font-mono, 'JetBrains Mono', monospace); font-size: 11px; color: var(--niv-text-dim); white-space: nowrap; }
+.wiz-progress-row[hidden], .wiz-sections[hidden] { display: none !important; }
 .wiz-sections { display: flex; flex-direction: column; gap: 2px; }
 .wiz-section { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; padding: 8px 12px; border: none; border-radius: 10px; background: transparent; color: var(--niv-text-dim); font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
 .wiz-section:hover { background: var(--niv-surface-2); color: var(--niv-text); }
@@ -110,9 +109,8 @@
 .wiz-user-meta { display: flex; flex-direction: column; min-width: 0; }
 .wiz-user-name { font-size: 14px; font-weight: 600; color: var(--niv-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .wiz-user-email { font-size: 12px; color: var(--niv-text-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.wiz-user #estradiol-indicator { margin-left: auto; }
 
-/* field cards: autism.css paints .input-col white; the item-37 pass
+/* field cards: app.css paints .input-col white; the item-37 pass
    tokenized the inputs inside them but not the cards themselves, so
    every field rendered as a white card in the dark UI (visible in
    the step-1 screenshot). Tokenized here with the derived/read-only
@@ -146,7 +144,6 @@
 </style>
 <script type="module" src="auth-guard.js?v=2"></script>
 <script type="module" src="account-selector.js"></script>
-<script type="module" src="grass.js"></script>
 <style>
 /* ─── NIVELATO NEUE reskin (item 37) ─────────────────────────────────
    The 8-step wizard keeps its steps, fields, flow logic and
@@ -154,7 +151,7 @@
    Neue system (dark surfaces, niv tokens, kit form components and
    pill buttons, display/mono type where the dashboard uses them).
    This block loads last so it wins over the legacy light theme in
-   autism.css and the company theme without editing either. */
+   app.css and the company theme without editing either. */
 html, body { background: var(--niv-bg); color: var(--niv-text); }
 #app-shell { background: var(--niv-bg); }
 #app-header { background: var(--niv-surface); border-bottom: 1px solid var(--niv-border); }
@@ -222,6 +219,11 @@ html, body { background: var(--niv-bg); color: var(--niv-text); }
 #nv-modal-body { color: var(--niv-text-dim); }
 </style>
 
+<link rel="stylesheet" href="niv-minimal.css?v=3">
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+<link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.11.0/firebase-app.js">
+<link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.11.0/firebase-auth.js">
+<script src="./niv-fast.js" defer></script>
 </head>
 <body>
 <div id="app-shell">
@@ -231,8 +233,7 @@ html, body { background: var(--niv-bg); color: var(--niv-text); }
      list (the navigation model), the banner zone and the user chip.
      Ported from flow.html's rail, the v1.2.11 implementation. -->
 <aside id="wiz-sidebar" aria-label="Nivelato">
-  <div class="wiz-watermark" id="wiz-watermark" hidden></div>
-  <div class="wiz-brand">Nivelato</div>
+    <div class="wiz-brand">Nivelato</div>
   <div class="wiz-context">
     <div id="wiz-ctx-customer"><span class="dim" data-i18n="noCustomer">Sin cliente todavía</span></div>
     <div id="wiz-ctx-project"><span class="dim" data-i18n="noProject">Sin proyecto todavía</span></div>
@@ -250,7 +251,7 @@ html, body { background: var(--niv-bg); color: var(--niv-text); }
       <span class="wiz-user-name" id="wiz-user-name">...</span>
       <span class="wiz-user-email" id="wiz-user-email"></span>
     </span>
-    <span id="estradiol-indicator">E2</span>
+    
   </div>
 </aside>
 <div id="wiz-main">
@@ -498,7 +499,7 @@ Verifique todas las medidas calculadas con mediciones manuales antes de cotizar 
 <button class="btn-primary" onclick="newMeasurement()" data-i18n="newMeasureBtn">+ Nueva medida</button>
 </div>
 </div>
-<div id="save-status" style="text-align:center;font-size:12px;color:#22c55e;margin-top:8px;display:none;" data-i18n="savedCloud">Guardado en la nube</div>
+<div id="save-status" style="text-align:center;font-size:12px;color:#22c55e;margin-top:8px;display:none;" data-i18n="savedCloud">Guardado</div>
 </section>
 </div><!-- /bottom-panel -->
 </div><!-- /wiz-main -->
@@ -512,19 +513,18 @@ Verifique todas las medidas calculadas con mediciones manuales antes de cotizar 
   </div>
   <iframe id="photo-editor-frame" src="about:blank" style="flex:1;width:100%;border:none;background:#0e0e10;"></iframe>
 </div>
-<script src="adhd.js?v=2"></script>
-<script type="module" src="gay.js"></script>
+<script src="wizard.js?v=2"></script>
 <script>
 /* ─── WIZARD CHROME (v1.2.17) ────────────────────────────────────────
    The approved sidebar design's behavior + the wizard's join into
    the app's ONE localization system (same resolution as everywhere:
    cookie nivelato-login-lang -> localStorage -> navigator; static
    strings via data-i18n, dynamic strings via the dict here and the
-   L() helper in adhd.js). */
+   L() helper in wizard.js). */
 (function () {
   var I18N = {
-    es: { stepOf1: 'Paso', stepOf2: 'de 8', noCustomer: 'Sin cliente todavía', noProject: 'Sin proyecto todavía', photoEmpty: 'Agrega una foto del hueco para marcar las medidas.', editPhoto: 'Editar', removePhoto: 'Quitar', addPhoto: 'Agregar foto', verifyNote: 'Verifique todas las medidas calculadas con mediciones manuales antes de cotizar o instalar.', saveMeasure: 'Guardar medida', viewDashboard: 'Ver en dashboard', savedCloud: 'Guardado en la nube', photoTitle: 'Foto con medidas', s0Title: 'Cliente / Proyecto', s1Title: 'Medidas del hueco', s2Title: 'Pared izquierda', s3Title: 'Pared derecha', s4Title: 'Arriba', s5Title: 'Abajo', s6Title: 'Foto con medidas', s7Title: 'Resumen', s0Hint: 'Ingresa el nombre del cliente y del proyecto antes de empezar a medir. La ubicación es opcional.', s1Hint: 'Ingresa las 2 medidas base: ancho abajo y alto izquierda. Las otras 2 se calculan automáticamente con los desniveles.', s2Hint: 'Mide del láser a la pared izquierda: punto A (abajo) y punto B (arriba).', s3Hint: 'Mide del láser a la pared derecha: punto A (abajo) y punto B (arriba).', s4Hint: 'Mide del láser arriba: punto A (izquierda) y punto B (derecha).', s5Hint: 'Mide del láser abajo: punto A (izquierda) y punto B (derecha).', s6Hint: 'Opcional: agrega una foto del hueco y márcala con las medidas para que el taller la vea.', customer: 'Cliente', project: 'Proyecto', location: 'Ubicación', area: 'Área', anchoBase: 'Ancho - Abajo (base)', altoBase: 'Alto - Izquierda (base)', aBottom: 'A - Abajo', bTop: 'B - Arriba', aLeft: 'A - Izquierda', bRight: 'B - Derecha', phCustomer: 'Nombre del cliente', phProject: 'Nombre del proyecto', phLocation: 'Ubicación / dirección', phArea: 'Ej.: Baño 1', notesPh: 'Observaciones adicionales...', next: 'Siguiente →', back: '← Atrás', skip: 'Omitir', newMeasureBtn: '+ Nueva medida', sumOpening: 'Hueco', sumLeft: 'Pared Izq.', sumRight: 'Pared Der.', notes: 'Notas', resetZoom: 'Restablecer', secDetails: 'Datos del cliente y el proyecto', secDims: 'Dimensiones base', secOffsets: 'Desniveles', secOffL: 'Desnivel izquierdo', secOffR: 'Desnivel derecho', secOffT: 'Desnivel superior', secOffB: 'Desnivel inferior', secPhoto: 'Foto del área', doneSuffix: '% completado', reviewSuffix: 'revisar', sumTitle: 'Resumen final', sumBase: 'Base', sumWidth: 'Ancho', sumHeight: 'Alto', sumCustomer: 'Cliente', sumProject: 'Proyecto', sumArea: 'Área', sumLocation: 'Ubicación', sumMaps: 'Ver en Maps', sumClick: 'Toca cada detalle para ir a su paso.', freeBanner: 'Esta es una versión gratuita limitada de Nivelato', freePlan: 'Nivelato (Gratis)' },
-    en: { stepOf1: 'Step', stepOf2: 'of 8', noCustomer: 'No customer yet', noProject: 'No project yet', photoEmpty: 'Add a photo of the opening to mark the measurements.', editPhoto: 'Edit', removePhoto: 'Remove', addPhoto: 'Add photo', verifyNote: 'Verify all calculated measurements with manual measurements before quoting or installing.', saveMeasure: 'Save measurement', viewDashboard: 'View in dashboard', savedCloud: 'Saved to the cloud', photoTitle: 'Photo with measurements', s0Title: 'Customer / Project', s1Title: 'Base dimensions', s2Title: 'Left wall', s3Title: 'Right wall', s4Title: 'Top', s5Title: 'Bottom', s6Title: 'Photo with measurements', s7Title: 'Summary', s0Hint: 'Enter the customer and project names before you start measuring. Location is optional.', s1Hint: 'Enter the 2 base measurements: bottom width and left height. The other 2 are calculated automatically from the offsets.', s2Hint: 'Measure from the laser to the left wall: point A (bottom) and point B (top).', s3Hint: 'Measure from the laser to the right wall: point A (bottom) and point B (top).', s4Hint: 'Measure from the laser upward: point A (left) and point B (right).', s5Hint: 'Measure from the laser downward: point A (left) and point B (right).', s6Hint: 'Optional: add a photo of the opening and mark it with the measurements so the shop can see it.', customer: 'Customer', project: 'Project', location: 'Location', area: 'Area', anchoBase: 'Width - Bottom (base)', altoBase: 'Height - Left (base)', aBottom: 'A - Bottom', bTop: 'B - Top', aLeft: 'A - Left', bRight: 'B - Right', phCustomer: 'Customer name', phProject: 'Project name', phLocation: 'Location / address', phArea: 'E.g.: Bath 1', notesPh: 'Additional notes...', next: 'Next →', back: '← Back', skip: 'Skip', newMeasureBtn: '+ New measurement', sumOpening: 'Opening', sumLeft: 'Left wall', sumRight: 'Right wall', notes: 'Notes', resetZoom: 'Reset', secDetails: 'Customer and project details', secDims: 'Base dimensions', secOffsets: 'Offsets', secOffL: 'Left offset', secOffR: 'Right offset', secOffT: 'Top offset', secOffB: 'Bottom offset', secPhoto: 'Photo of area', doneSuffix: '% done', reviewSuffix: 'needs review', sumTitle: 'Final summary', sumBase: 'Base', sumWidth: 'Width', sumHeight: 'Height', sumCustomer: 'Customer', sumProject: 'Project', sumArea: 'Area', sumLocation: 'Location', sumMaps: 'View on Maps', sumClick: 'Click on each detail to go to its step.', freeBanner: 'This is a limited free version of Nivelato', freePlan: 'Nivelato (Free)' }
+    es: { stepOf1: 'Paso', stepOf2: 'de 8', noCustomer: 'Sin cliente todavía', noProject: 'Sin proyecto todavía', photoEmpty: 'Agrega una foto del hueco para marcar las medidas.', editPhoto: 'Editar', removePhoto: 'Quitar', addPhoto: 'Agregar foto', verifyNote: 'Verifique todas las medidas calculadas con mediciones manuales antes de cotizar o instalar.', saveMeasure: 'Guardar medida', viewDashboard: 'Ver en dashboard', savedCloud: 'Guardado', photoTitle: 'Foto con medidas', s0Title: 'Cliente / Proyecto', s1Title: 'Medidas del hueco', s2Title: 'Pared izquierda', s3Title: 'Pared derecha', s4Title: 'Arriba', s5Title: 'Abajo', s6Title: 'Foto con medidas', s7Title: 'Resumen', s0Hint: 'Ingresa el nombre del cliente y del proyecto antes de empezar a medir. La ubicación es opcional.', s1Hint: 'Coloca el láser en la base del hueco. Mide la base del hueco.', s2Hint: 'Coloca el láser. Mide del láser a la pared izquierda.', s3Hint: 'Coloca el láser. Mide del láser a la pared derecha.', s4Hint: 'Coloca el láser. Mide del láser al techo.', s5Hint: 'Coloca el láser. Mide del láser al piso.', s6Hint: 'Opcional: agrega una foto del hueco y márcala con las medidas para que el taller la vea.', customer: 'Cliente', project: 'Proyecto', location: 'Ubicación', area: 'Área', anchoBase: '¿Cuánto mide de ancho abajo?', altoBase: '¿Cuánto mide de alto a la izquierda?', aBottom: '¿Cuánto es eso abajo?', bTop: '¿Cuánto es eso arriba?', aLeft: '¿Cuánto es eso a la izquierda?', bRight: '¿Cuánto es eso a la derecha?', phCustomer: 'Nombre del cliente', phProject: 'Nombre del proyecto', phLocation: 'Ubicación / dirección', phArea: 'Ej.: Baño 1', notesPh: 'Observaciones adicionales...', next: 'Siguiente →', back: '← Atrás', skip: 'Omitir', newMeasureBtn: '+ Nueva medida', sumOpening: 'Hueco', sumLeft: 'Pared Izq.', sumRight: 'Pared Der.', notes: 'Notas', resetZoom: 'Restablecer', secDetails: 'Datos del cliente y el proyecto', secDims: 'Dimensiones base', secOffsets: 'Desniveles', secOffL: 'Desnivel izquierdo', secOffR: 'Desnivel derecho', secOffT: 'Desnivel superior', secOffB: 'Desnivel inferior', secPhoto: 'Foto del área', doneSuffix: '% completado', reviewSuffix: 'revisar', sumTitle: 'Resumen final', sumBase: 'Base', sumWidth: 'Ancho', sumHeight: 'Alto', sumCustomer: 'Cliente', sumProject: 'Proyecto', sumArea: 'Área', sumLocation: 'Ubicación', sumMaps: 'Ver en Maps', sumClick: 'Toca cada detalle para ir a su paso.', freeBanner: 'Esta es una versión gratuita limitada de Nivelato', freePlan: 'Nivelato (Gratis)' },
+    en: { stepOf1: 'Step', stepOf2: 'of 8', noCustomer: 'No customer yet', noProject: 'No project yet', photoEmpty: 'Add a photo of the opening to mark the measurements.', editPhoto: 'Edit', removePhoto: 'Remove', addPhoto: 'Add photo', verifyNote: 'Verify all calculated measurements with manual measurements before quoting or installing.', saveMeasure: 'Save measurement', viewDashboard: 'View in dashboard', savedCloud: 'Saved', photoTitle: 'Photo with measurements', s0Title: 'Customer / Project', s1Title: 'Base dimensions', s2Title: 'Left wall', s3Title: 'Right wall', s4Title: 'Top', s5Title: 'Bottom', s6Title: 'Photo with measurements', s7Title: 'Summary', s0Hint: 'Enter the customer and project names before you start measuring. Location is optional.', s1Hint: 'Place your laser at the bottom of the opening. Measure the base of the opening.', s2Hint: 'Place your laser. Measure from the laser to the left wall.', s3Hint: 'Place your laser. Measure from the laser to the right wall.', s4Hint: 'Place your laser. Measure from the laser to the ceiling.', s5Hint: 'Place your laser. Measure from the laser to the floor.', s6Hint: 'Optional: add a photo of the opening and mark it with the measurements so the shop can see it.', customer: 'Customer', project: 'Project', location: 'Location', area: 'Area', anchoBase: 'How wide is it at the bottom?', altoBase: 'How tall is it on the left?', aBottom: 'How much is that at the bottom?', bTop: 'How much is that at the top?', aLeft: 'How much is that on the left?', bRight: 'How much is that on the right?', phCustomer: 'Customer name', phProject: 'Project name', phLocation: 'Location / address', phArea: 'E.g.: Bath 1', notesPh: 'Additional notes...', next: 'Next →', back: '← Back', skip: 'Skip', newMeasureBtn: '+ New measurement', sumOpening: 'Opening', sumLeft: 'Left wall', sumRight: 'Right wall', notes: 'Notes', resetZoom: 'Reset', secDetails: 'Customer and project details', secDims: 'Base dimensions', secOffsets: 'Offsets', secOffL: 'Left offset', secOffR: 'Right offset', secOffT: 'Top offset', secOffB: 'Bottom offset', secPhoto: 'Photo of area', doneSuffix: '% done', reviewSuffix: 'needs review', sumTitle: 'Final summary', sumBase: 'Base', sumWidth: 'Width', sumHeight: 'Height', sumCustomer: 'Customer', sumProject: 'Project', sumArea: 'Area', sumLocation: 'Location', sumMaps: 'View on Maps', sumClick: 'Click on each detail to go to its step.', freeBanner: 'This is a limited free version of Nivelato', freePlan: 'Nivelato (Free)' }
   };
   var LANG = 'es';
   try {
@@ -632,10 +632,13 @@ Verifique todas las medidas calculadas con mediciones manuales antes de cotizar 
   function syncContext() {
     var c = document.getElementById('wiz-ctx-customer');
     var p = document.getElementById('wiz-ctx-project');
-    if (c) c.innerHTML = ''; if (p) p.innerHTML = '';
-    var cv = val('customer-name'), pv = val('project-name');
-    if (c) { if (cv) c.textContent = cv; else { var s1 = document.createElement('span'); s1.className = 'dim'; s1.textContent = t('noCustomer'); c.appendChild(s1); } }
-    if (p) { if (pv) p.textContent = pv; else { var s2 = document.createElement('span'); s2.className = 'dim'; s2.textContent = t('noProject'); p.appendChild(s2); } }
+    var cv = (val('customer-name') || '').trim(), pv = (val('project-name') || '').trim();
+    if (c) c.textContent = cv;
+    if (p) p.textContent = pv;
+    if (c) c.hidden = !cv;
+    if (p) p.hidden = !pv;
+    var w = document.querySelector('.wiz-context');
+    if (w) w.hidden = !cv && !pv;
   }
   ['customer-name', 'project-name', 'location-name', 'area-name'].forEach(function (id) {
     var el = document.getElementById(id);
@@ -661,6 +664,8 @@ Verifique todas las medidas calculadas con mediciones manuales antes de cotizar 
     }
     var summary = step === 7;
     if (nav) nav.hidden = summary;
+    var prow = document.querySelector('.wiz-progress-row');
+    if (prow) prow.hidden = summary;
     if (sumNav) { sumNav.hidden = !summary; if (summary) buildSummary(); }
     syncPhotoStage(step);
     syncContext();
@@ -691,25 +696,6 @@ Verifique todas las medidas calculadas con mediciones manuales antes de cotizar 
       var pl = document.createElement('span'); pl.className = 'plan'; pl.textContent = t('freePlan');
       banner.appendChild(pl);
     }
-  }
-
-  /* testing watermark: only on non-production hosts, with the actual
-     running build's version (VERSION file) and commit (the public
-     backend registry projection), never placeholder values */
-  var wm = document.getElementById('wiz-watermark');
-  if (wm && host !== 'app.nivelatolabs.com') {
-    fetch('VERSION').then(function (r) { return r.ok ? r.text() : ''; }).then(function (v) {
-      v = (v || '').trim();
-      if (!v) return;
-      wm.textContent = 'TEST-- v' + v;
-      wm.hidden = false;
-      return fetch('https://firestore.googleapis.com/v1/projects/nivelato-app/databases/(default)/documents/app_updates/backend')
-        .then(function (r) { return r.ok ? r.json() : null; })
-        .then(function (j) {
-          var sha = j && j.fields && j.fields.backendCommit && j.fields.backendCommit.stringValue;
-          if (sha) wm.textContent = 'TEST-- v' + v + ' (' + sha.slice(0, 7) + ')';
-        }).catch(function () {});
-    }).catch(function () {});
   }
 
   /* photo preview visibility drives the empty state */

@@ -14,8 +14,8 @@
 <link rel="icon" href="/favicon.ico" sizes="48x48" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <title data-i18n="docTitle">Nivelato - Ajustes</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="autism.css" />
+<link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="app.css" />
 <link rel="stylesheet" href="niv-dark.css" />
 
 <style>
@@ -97,6 +97,16 @@ html, body { overflow-y: auto !important; }
   .btn-delete-account:hover { background: rgba(229,72,77,0.1); }
   #delete-request-status { background: rgba(230,119,0,0.15) !important; color: #fbbf24 !important; }
   </style>
+<link rel="stylesheet" href="niv-minimal.css?v=3">
+<style id="no-taglines">
+/* no descriptive taglines under headings; denied/error notices stay */
+.niv-card-desc:not(#ov-denied-desc):not([data-i18n="deniedDesc"]),.niv-page-sub:not(#ov-sub){display:none!important}
+</style>
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+<link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.11.0/firebase-app.js">
+<link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.11.0/firebase-auth.js">
+<link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.11.0/firebase-firestore.js">
+<script src="./niv-fast.js" defer></script>
 </head>
 <body>
 <button type="button" class="niv-mobile-nav-toggle" id="niv-mobile-nav-toggle" aria-expanded="false" aria-controls="user-settings-sidebar"><span aria-hidden="true">&#9776;</span><span data-i18n="mobileNav">Navegación</span></button>
@@ -232,7 +242,7 @@ html, body { overflow-y: auto !important; }
     <div class="niv-settings-card">
       <div class="niv-card-title" data-i18n="dataTitle">Datos y privacidad</div>
       <div class="niv-card-desc" data-i18n="dataDesc">Tus datos de cuenta y la política de privacidad de Nivelato.</div>
-      <div style="margin-bottom:8px;"><a href="https://legobele.github.io/nivelato/privacy.html" style="font-size:13px;color:#fafafa;text-decoration:underline;" data-i18n="privacyPolicy">Política de privacidad</a></div>
+      <div style="margin-bottom:8px;"><a href="/privacy.html" style="font-size:13px;color:#fafafa;text-decoration:underline;" data-i18n="privacyPolicy">Política de privacidad</a></div>
       <div id="delete-request-status" style="margin-top:12px;padding:10px 14px;background:#fff3bf;border-radius:6px;font-size:13px;color:#e67700;display:none;" data-i18n="deletePending">Tu solicitud de eliminación está pendiente.</div>
       <button class="btn-delete-account" id="btn-delete-account" onclick="requestDeleteAccount()" data-i18n="deleteBtn">Solicitar eliminación de cuenta</button>
     </div>
@@ -962,6 +972,5 @@ window.doLogout = async () => {
   })();
 </script>
 <script src="./nav-referrer.js"></script>
-<script src="./press-yaoi.js"></script>
 </body>
 </html>

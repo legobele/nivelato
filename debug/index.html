@@ -6,8 +6,7 @@
 <title>Nivelato · Depuración y versiones</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="description" content="La verdad sobre versiones de Nivelato: qué está desplegado, qué corre tu empresa y cómo volver a una versión anterior.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
   :root{ --niv-bg:#0e0e10; --niv-surface:#17171a; --niv-surface-2:#1e1e22;
     --niv-border-soft:rgba(255,255,255,0.14); --niv-text:#f5f5f7; --niv-text-dim:#a7a7ad;
@@ -44,6 +43,7 @@
   a{color:var(--niv-amber)}
   footer{color:var(--niv-text-dim);font-size:12.5px;text-align:center;margin-top:30px;line-height:1.7}
 </style>
+<link rel="stylesheet" href="../niv-minimal.css?v=1">
 </head>
 <body>
 <div class="wrap">
@@ -61,7 +61,7 @@
   <div class="card">
     <h2 data-t="orgTitle">Tu empresa</h2>
     <div id="orgSignedOut">
-      <p data-t="orgSigninText">Inicia sesión para ver la versión de datos, el canal y las actualizaciones de tu empresa.</p>
+      <p data-t="orgSigninText">Inicia sesión para ver la versión de datos, y las actualizaciones de tu empresa.</p>
       <div style="margin-top:14px">
         <input type="email" id="email" autocomplete="email" placeholder="correo@ejemplo.com">
         <input type="password" id="pass" autocomplete="current-password" placeholder="••••••••">
@@ -79,22 +79,15 @@
     <ol>
       <li data-t="down1">Posponer una actualización: el dueño puede posponerla desde la página de actualizaciones de la app; el sistema la aplica después, cuando nadie de la empresa esté conectado.</li>
       <li data-t="down2">Etiqueta de versión de interfaz: el dueño puede pedir a Nivelato Labs que la empresa vuelva a una etiqueta de interfaz anterior (la acción la ejecuta el dueño con la función del sistema setUiVersion; mueve la etiqueta, no los datos).</li>
-      <li data-t="down3">Canal beta a estable: si tu empresa adoptó el canal beta, el dueño puede volver al canal estable desde los ajustes beta; el cambio queda registrado con fecha y autor.</li>
     </ol>
     <p style="margin-top:12px" data-t="downNoTitle">Lo que NO existe:</p>
     <ul>
       <li data-t="downNo1">No hay reversa de datos automática: la migración de datos de la empresa es de una sola vía por diseño. Si una empresa necesita volver sus datos a la versión anterior, es una intervención manual del equipo de Nivelato Labs (puedes pedirla con una sesión de soporte en remote.nivelatolabs.com), nunca un botón.</li>
-      <li data-t="downNo2">Google Play no permite bajar la versión de la app instalada en un teléfono. Una versión anterior solo puede distribuirse por una pista de prueba.</li>
     </ul>
     <p style="margin-top:12px" data-t="downHelp">La guía completa está en la ayuda: support.nivelatolabs.com (sección de versiones).</p>
   </div>
 
 
-  <div class="card">
-    <h2 data-t="flowTitle">Flujo nuevo de medidas</h2>
-    <p data-t="flowText">El flujo rediseñado para crear medidas (paso 1 y dimensiones base) está en el canal beta.</p>
-    <div class="row"><a class="btn ghost" href="https://app.nivelatolabs.com/flow.html" data-t="flowBtn">Abrir el flujo nuevo</a></div>
-  </div>
 
   <footer>Nivelato Labs · <a href="https://testing.nivelatolabs.com">testing.nivelatolabs.com</a> · <a href="https://remote.nivelatolabs.com">remote.nivelatolabs.com</a></footer>
 </div>
@@ -107,39 +100,33 @@ import { doc, getDoc } from 'https://www.gstatic.com/firebasejs/10.11.0/firebase
 
 const T = {
   es: { tag:'Depuración', title:'Versiones, sin humo', sub:'Qué está desplegado ahora mismo según el registro de versiones, qué corre tu empresa y qué se puede (y qué no se puede) hacer para volver atrás.',
-    flowTitle:'Flujo nuevo de medidas', flowText:'El flujo rediseñado para crear medidas (paso 1 y dimensiones base) está en el canal beta.', flowBtn:'Abrir el flujo nuevo',
     stampTitle:'Sello del backend', orgTitle:'Tu empresa', loading:'Cargando...', signin:'Entrar',
-    orgSigninText:'Inicia sesión para ver la versión de datos, el canal y las actualizaciones de tu empresa.',
+    orgSigninText:'Inicia sesión para ver la versión de datos, y las actualizaciones de tu empresa.',
     downTitle:'Volver a una versión anterior', downIntro:'Lo que existe hoy, sin adornos:',
     down1:'Posponer una actualización: el dueño puede posponerla desde la página de actualizaciones de la app; el sistema la aplica después, cuando nadie de la empresa esté conectado.',
     down2:'Etiqueta de versión de interfaz: el dueño puede pedir a Nivelato Labs que la empresa vuelva a una etiqueta de interfaz anterior (la acción la ejecuta el dueño con la función del sistema setUiVersion; mueve la etiqueta, no los datos).',
-    down3:'Canal beta a estable: si tu empresa adoptó el canal beta, el dueño puede volver al canal estable desde los ajustes beta; el cambio queda registrado con fecha y autor.',
     downNoTitle:'Lo que NO existe:',
     downNo1:'No hay reversa de datos automática: la migración de datos de la empresa es de una sola vía por diseño. Si una empresa necesita volver sus datos a la versión anterior, es una intervención manual del equipo de Nivelato Labs (puedes pedirla con una sesión de soporte en remote.nivelatolabs.com), nunca un botón.',
-    downNo2:'Google Play no permite bajar la versión de la app instalada en un teléfono. Una versión anterior solo puede distribuirse por una pista de prueba.',
     downHelp:'La guía completa está en la ayuda: support.nivelatolabs.com (sección de versiones).',
     friendly:'Versión visible', commit:'Commit desplegado', mainHead:'Commit en main (GitHub)', stampedAt:'Sellado el', stampedBy:'Sellado por',
     state:'Estado', stateOk:'Sellado: el registro coincide con main', stateBehind:'main avanzó desde el último sello (despliegue sin sellar o en curso)',
     backfilled:'sello retroactivo', unavailable:'El registro no está disponible ahora mismo.',
-    dataVersion:'Versión de datos', channel:'Canal de actualizaciones', pending:'Actualización pospuesta', yes:'Sí', no:'No',
-    offered:'Versión ofrecida a tu empresa', orgName:'Empresa', stable:'estable', betaL:'beta', noOrg:'No perteneces a una empresa.' },
+    dataVersion:'Versión de datos', pending:'Actualización pospuesta', yes:'Sí', no:'No',
+    offered:'Versión ofrecida a tu empresa', orgName:'Empresa', stable:'estable', noOrg:'No perteneces a una empresa.' },
   en: { tag:'Debug', title:'Versions, no smoke', sub:'What is deployed right now according to the version registry, what your company is running, and what can (and cannot) be done to go back.',
-    flowTitle:'New measurement flow', flowText:'The redesigned flow for creating measurements (step 1 and base dimensions) is on the beta channel.', flowBtn:'Open the new flow',
     stampTitle:'Backend stamp', orgTitle:'Your company', loading:'Loading...', signin:'Sign in',
-    orgSigninText:'Sign in to see your company data version, channel, and update state.',
+    orgSigninText:'Sign in to see your company data version and update state.',
     downTitle:'Going back to an earlier version', downIntro:'What exists today, plainly:',
     down1:'Defer an update: the owner can defer it from the app updates page; the system applies it later, when nobody from the company is online.',
     down2:'UI version tag: the owner can ask Nivelato Labs to move the company back to an earlier UI tag (the owner runs it with the system function setUiVersion; it moves the tag, not the data).',
-    down3:'Beta channel to stable: if your company adopted the beta channel, the owner can return to the stable channel from the beta settings; the change is recorded with date and author.',
     downNoTitle:'What does NOT exist:',
     downNo1:'There is no automatic data rollback: company data migration is one-way by design. If a company needs its data moved back, it is a manual Nivelato Labs intervention (you can request it with a support session at remote.nivelatolabs.com), never a button.',
-    downNo2:'Google Play cannot downgrade the app installed on a phone. An older build can only be distributed through a test track.',
     downHelp:'The full guide is in the help docs: support.nivelatolabs.com (versions section).',
     friendly:'Friendly version', commit:'Deployed commit', mainHead:'Commit on main (GitHub)', stampedAt:'Stamped at', stampedBy:'Stamped by',
     state:'State', stateOk:'Stamped: the registry matches main', stateBehind:'main has moved since the last stamp (unstamped deploy or one in progress)',
     backfilled:'backfilled stamp', unavailable:'The registry is not available right now.',
-    dataVersion:'Data version', channel:'Update channel', pending:'Update deferred', yes:'Yes', no:'No',
-    offered:'Version offered to your company', orgName:'Company', stable:'stable', betaL:'beta', noOrg:'You do not belong to a company.' }
+    dataVersion:'Data version', pending:'Update deferred', yes:'Yes', no:'No',
+    offered:'Version offered to your company', orgName:'Company', stable:'stable', noOrg:'You do not belong to a company.' }
 };
 let lang = localStorage.getItem('niv-lang') || 'es';
 function applyLang(){ document.documentElement.lang = lang;
@@ -185,11 +172,10 @@ async function loadOrg(){
     if (!myData || !myData.orgId){ box.innerHTML = '<p>' + esc(T[lang].noOrg) + '</p>'; box.classList.remove('hidden'); $('orgSignedOut').classList.add('hidden'); return; }
     const o = await getDoc(doc(db, 'orgs', myData.orgId));
     const org = o.exists() ? o.data() : {};
-    const chan = org.updateChannel || 'stable';
-    const ptr = await get(chan === 'beta' ? 'beta-latest' : 'latest');
+    
+    const ptr = await get('latest');
     let html = kv(T[lang].orgName, esc(org.name || myData.orgId));
     html += kv(T[lang].dataVersion, '<span class="mono">' + esc(org.dataVersion || '0.9') + '</span>');
-    html += kv(T[lang].channel, esc(chan === 'beta' ? T[lang].betaL : T[lang].stable));
     html += kv(T[lang].pending, esc(org.pendingUpdate ? T[lang].yes : T[lang].no));
     if (ptr && ptr.version) html += kv(T[lang].offered, '<span class="mono">' + esc(ptr.version) + '</span>');
     box.innerHTML = html;
@@ -216,6 +202,5 @@ $('btnGoogle').addEventListener('click', async () => {
 });
 loadStamp();
 </script>
-<script src="/press-yaoi.js" defer></script>
 </body>
 </html>

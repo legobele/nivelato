@@ -1,0 +1,95 @@
+/* Nivelato minimal layer: loads after niv-dark.css. Matches bnjlebron.com. Chrome only; graph/canvas untouched. */
+:root{
+  --niv-bg:#0a0a0a;--niv-surface:#0a0a0a;--niv-surface-2:#111;
+  --niv-border:#2a2a2a;--niv-border-soft:#1f1f1f;
+  --niv-text:#ededed;--niv-text-dim:#a8a8a8;--niv-accent:#ededed;
+  --niv-radius:0px;--niv-pill:0px;
+  --niv-font-display:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+  --niv-glass:none;--niv-glass-edge:none;--niv-glass-shadow:none;
+}
+html,body{background:#0a0a0a!important;color:#a8a8a8;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif!important;font-style:normal}
+h1,h2,h3,h4,.brand{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif!important;font-style:normal!important;font-stretch:normal!important;font-weight:600!important;letter-spacing:0!important;color:#ededed}
+*{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important;text-shadow:none!important}
+:where(a){color:#ededed;text-decoration-color:#444}
+:where(button,.btn,[class*="btn"],[class*="button"],input[type=submit]){border-radius:0!important;background:transparent!important;color:#ededed!important;border:0!important;border-bottom:1px solid #ededed!important;padding-left:0!important;padding-right:0!important;font-weight:600}
+:where(button,.btn):hover{border-bottom-color:#fff!important}
+:where(button:disabled){color:#6b6b6b!important;border-bottom-color:#2a2a2a!important}
+:where(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),select,textarea){background:transparent!important;border:0!important;border-bottom:1px solid #2a2a2a!important;border-radius:0!important;color:#ededed!important;outline:0!important}
+:where(input,select,textarea):focus{border-bottom-color:#ededed!important}
+:where(.card,[class*="card"],[class*="panel"],[class*="modal"],[class*="glass"],aside,nav,header,footer){background:transparent!important;border-radius:0!important;border-color:#1f1f1f!important}
+::placeholder{color:#4a4a4a!important}
+/* login */
+.mtn-backdrop,.photo-credit,.brand-logo-box,[class*="grain"],[class*="vignette"]{display:none!important}
+.split-card,.card{border:0!important;background:transparent!important;max-width:520px;margin-left:auto;margin-right:auto}
+.brand-panel{background:transparent!important;border:0!important;text-align:left!important}
+.account-row,[class*="account-"]:not(.account-avatar):not(.account-avatar-logo){border-radius:0!important;background:transparent!important}
+.account-avatar,.account-avatar img{border-radius:0!important}
+.pane-motif,.entry-claim,.corner-label,.variant-mark,.brand-logo-box{display:none!important}
+.variant-wordmark,.logo{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif!important;font-style:normal!important;font-stretch:normal!important;font-weight:600!important;letter-spacing:0!important;color:#ededed!important;text-transform:none!important}
+.app-name,.tagline,.info{background:transparent!important;color:#a8a8a8!important;border:0!important}
+.site-header{position:static!important;padding:36px 24px 0!important}
+/* measurement wizard: prose with inline underlined inputs */
+.step-title{position:absolute;left:-9999px}
+.step-hint{font-size:1.35rem!important;line-height:1.55!important;color:#ededed!important;max-width:30ch;margin:0 0 28px!important}
+.input-row{display:block!important}
+.input-col{display:block!important;margin:0 0 22px!important;width:auto!important}
+.input-col label{display:inline!important;font-size:1.1rem!important;color:#a8a8a8!important;margin-right:10px}
+.fraction-row{display:inline-flex!important;align-items:baseline;gap:8px;vertical-align:baseline}
+.fraction-row input[type=number]{width:4.5em!important;font-size:1.25rem!important;text-align:left}
+.fraction-row .frac-select{width:auto!important;font-size:1rem!important;color:#a8a8a8!important;-webkit-appearance:none;appearance:none}
+.unit{color:#6b6b6b}
+.btn-row{margin-top:36px;display:flex;gap:28px}
+.step-error{color:#d46a6a}
+.input-col,.input-col.derived{background:transparent!important;border:0!important;padding:0!important;border-radius:0!important}
+.input-col label{text-transform:none!important;letter-spacing:0!important;font-weight:400!important;font-size:1.1rem!important}
+.btn-primary,.btn-secondary,.btn-row button{background:transparent!important;border-radius:0!important;border:0!important;border-bottom:1px solid #ededed!important;color:#ededed!important;width:auto!important;flex:0 0 auto!important;padding:4px 0!important}
+.btn-secondary{border-bottom-color:#2a2a2a!important;color:#a8a8a8!important}
+.fraction-row input[type=number],.frac-select{background:transparent!important;border:0!important;border-bottom:1px solid #444!important;border-radius:0!important;color:#ededed!important}
+/* support: step numbers */
+.step-flow li::before{background:transparent!important;color:#ededed!important;border:1px solid #444!important;border-radius:50%!important}
+
+/* PPwL dashboard sentence */
+.niv-prose{font-size:1.5rem;line-height:1.6;color:#a8a8a8;max-width:34ch;margin:8px 0 40px;grid-column:1/-1}
+.niv-prose b{color:#ededed;font-weight:600}
+.niv-prose a{color:#ededed;text-decoration:underline;text-decoration-color:#666;text-underline-offset:4px}
+.niv-prose a:hover{text-decoration-color:#ededed}
+#view-home .home-title-row,#view-home .stat-grid,#view-home .niv-home-stats,#view-home #home-subtitle,#view-home .stat-card,#view-home #home-actions,#view-home .niv-stats-row{display:none!important}
+/* login buttons gap */
+.stay-row,.stay-btns,[class*="stay"]{gap:24px}
+#btn-save-yes,#btn-save-no{display:inline-block!important;margin:10px 28px 0 0!important}
+
+/* no-slop pass: no tracked uppercase eyebrows, no decorative badges, flat fills, no glass */
+*{letter-spacing:normal!important}
+body *:not(input):not(select):not(textarea){text-transform:none!important}
+.org-badge,#tier-badge,.niv-soon,.flow-graph-tag,.flow-summary-note,[class*="eyebrow"],[class*="-tag"]:not(.niv-tag-keep){display:none!important}
+*{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.niv-nav-btn.active,.niv-media-tab.active,.niv-tab.active{background:#1c1c1c!important;color:#fafafa!important}
+.niv-sidebar-section-title,.niv-nav-section,.niv-section-label,#view-home .home-workshop-qr-title{font-family:inherit!important;font-weight:500!important;color:#7a7a7a!important}
+
+/* sidebar: plain text rail. No rings, pills or tiles. */
+#wiz-sidebar { gap: 24px; padding: 24px 20px; }
+#wiz-sidebar .wiz-brand { font-size: 18px; font-weight: 600; }
+#wiz-sidebar .wiz-context { font-size: 13px; color: var(--niv-text-dim); }
+#wiz-sidebar .wiz-context:empty, #wiz-sidebar .wiz-context[hidden] { display: none; }
+#wiz-sidebar .wiz-progress-row { display: block; }
+#wiz-sidebar .wiz-progress-label { display: none; }
+#wiz-sidebar #progress-bar-wrap { height: 2px; border-radius: 0; }
+#wiz-sidebar .wiz-sections { gap: 0; }
+#wiz-sidebar .wiz-section { padding: 6px 0; border-radius: 0; background: transparent !important; font-weight: 400; font-size: 14px; color: var(--niv-text-dim); gap: 10px; border: 0; }
+#wiz-sidebar .wiz-section:hover { color: var(--niv-text); text-decoration: underline; text-underline-offset: 3px; }
+#wiz-sidebar .wiz-section.current { color: var(--niv-text); text-decoration: underline; text-underline-offset: 3px; }
+#wiz-sidebar .wiz-ring { width: 6px; height: 6px; border: 0; background: var(--niv-border); }
+#wiz-sidebar .wiz-ring.done { background: var(--niv-text-dim); border: 0; }
+#wiz-sidebar .wiz-ring.current { background: var(--niv-text); border: 0; }
+#wiz-sidebar .wiz-ring.current::after { display: none; }
+#wiz-sidebar .wiz-ring.group { display: none; }
+#wiz-sidebar .wiz-subsections { margin-left: 3px; padding-left: 13px; border-left: 1px solid var(--niv-border-soft); }
+#wiz-sidebar .wiz-summary-title { font-weight: 600; font-size: 14px; }
+#wiz-sidebar .wiz-summary-group { font-size: 12px; font-weight: 400; color: var(--niv-text-dim); margin: 16px 0 4px; }
+#wiz-sidebar .wiz-sum-row { flex-direction: column; align-items: flex-start; gap: 2px; padding: 6px 0; border-radius: 0; background: transparent !important; }
+#wiz-sidebar .wiz-sum-row .k { font-size: 12px; }
+#wiz-sidebar .wiz-sum-row .v { font-family: inherit; font-size: 14px; text-align: left; white-space: normal; overflow-wrap: anywhere; word-break: break-word; }
+#wiz-sidebar .wiz-sum-row:hover .v { text-decoration: underline; text-underline-offset: 3px; }
+#wiz-sidebar .wiz-maps-btn { margin: 2px 0 0; padding: 0; border: 0; border-radius: 0; font-weight: 400; text-decoration: underline; text-underline-offset: 3px; }
+#wiz-sidebar .wiz-user { border-top: 0; padding-top: 0; }
+#wiz-sidebar .wiz-avatar { display: none; }

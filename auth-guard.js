@@ -193,7 +193,7 @@ function showPendingScreen() {
   document.body.innerHTML = '<div id="nivelato-pending-screen" style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100dvh;font-family:Inter,sans-serif;gap:16px;padding:32px;text-align:center"><div style="font-size:48px">⏳</div><h2 style="color:#212529">Cuenta pendiente de aprobación</h2><p style="color:#868e96;max-width:320px">Tu cuenta está siendo revisada. El administrador del taller te dará acceso en breve.</p><button onclick="window._pendingSignOut()" style="padding:12px 28px;background:#1971c2;color:#fff;border:none;border-radius:8px;font-size:15px;font-weight:600;cursor:pointer">Cerrar sesión</button></div>';
 }
 
-// saveJob — called from adhd.js on share
+// saveJob — called from wizard.js on share
 //
 // Ordering: the temp (draft) job doc is created FIRST, then the photo is
 // uploaded to Storage under the job's real id, then the job is finalized.

@@ -8,7 +8,7 @@
 <title>Nivelato - Usuarios</title>
 <meta name="description" content="Usuarios de tu compañía en Nivelato: invita miembros, asigna roles y controla quién puede medir, cotizar y administrar.">
 <meta name="robots" content="noindex, nofollow">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+<link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/niv-dark.css" />
 <style>
   * { box-sizing: border-box; }
@@ -181,6 +181,24 @@
     if (window.location.pathname.replace(/\/+$/, '') === '/company/users') document.documentElement.classList.add('admin-context');
   } catch (e) {}
 </script>
+<link rel="stylesheet" href="niv-minimal.css?v=3">
+<style id="prose-users">
+/* team page: people as plain lines, details as quiet text */
+.ov-row-name,.niv-user-name{color:#ededed!important}
+.ov-row-email{color:#8a8a8a!important}
+.ov-list-col,.ov-detail,.niv-card{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+.ov-detail .niv-card{padding:0!important;margin-bottom:34px}
+.ov-detail .niv-card-title{font-size:.8rem!important;letter-spacing:.14em;text-transform:uppercase;font-weight:500!important;color:#7a7a7a!important}
+.ov-detail-name{font-weight:400!important;font-size:1.6rem!important}
+.ov-perm-chip,.ov-chip{background:transparent!important;border:0!important;border-bottom:1px solid #444!important;border-radius:0!important;padding:0 2px!important;color:#a8a8a8!important}
+.ov-proj-row,.dev-row{border:0!important;border-bottom:1px solid #222!important;border-radius:0!important;background:transparent!important}
+.niv-btn-pill,.ov-manage,.dev-rename{background:transparent!important;border:0!important;border-bottom:1px solid #666!important;border-radius:0!important;color:#ededed!important;padding:2px 0!important}
+.ov-search{background:transparent!important;border:0!important;border-bottom:1px solid #444!important;border-radius:0!important}
+</style>
+<style id="no-taglines">
+/* no descriptive taglines under headings; denied/error notices stay */
+.niv-card-desc:not(#ov-denied-desc):not([data-i18n="deniedDesc"]),.niv-page-sub:not(#ov-sub){display:none!important}
+</style>
 </head>
 <body>
 <div id="chrome-topbar"></div>
@@ -278,7 +296,7 @@ const STR = {
     deviceName: 'Nombre del dispositivo', save: 'Guardar', cancel: 'Cancelar', saving: 'Guardando...',
     renameFailed: 'No se pudo renombrar el dispositivo: {msg}', viewMore: 'Ver más', showLess: 'Ver menos',
     enrollTitle: 'Vincular un dispositivo',
-    enrollDesc: 'Un código de un solo uso para que este empleado inicie sesión en el móvil. El código QR y el código escrito son el mismo código: se queman juntos.',
+    enrollDesc: 'Un código de un solo uso para que este empleado inicie sesión en el móvil.',
     enrollGenerate: 'Generar código', enrollRegenerate: 'Generar uno nuevo',
     enrollWorking: 'Generando...',
     enrollOtpLabel: 'Código (OTP)',
@@ -337,7 +355,7 @@ const STR = {
     deviceName: 'Device name', save: 'Save', cancel: 'Cancel', saving: 'Saving...',
     renameFailed: 'Could not rename device: {msg}', viewMore: 'View more', showLess: 'Show less',
     enrollTitle: 'Link a device',
-    enrollDesc: 'A single-use code for this employee to sign in on mobile. The QR code and the typed code are the same code: they burn together.',
+    enrollDesc: 'A single-use code for this employee to sign in on mobile.',
     enrollGenerate: 'Generate code', enrollRegenerate: 'Generate a new one',
     enrollWorking: 'Generating...',
     enrollOtpLabel: 'Code (OTP)',
@@ -1098,7 +1116,6 @@ applyStaticLang();
     }
   }, 15000);
 </script>
-<script src="/press-yaoi.js"></script>
 <script src="/nav-referrer.js"></script>
 </body>
 </html>
