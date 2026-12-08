@@ -511,6 +511,14 @@
   .flow-maps-btn:hover { background: var(--niv-surface-2); }
   .flow-summary-note { font-size: 13px; color: var(--niv-text-dim); margin: 12px 2px 0; line-height: 1.5; }
 
+  /* summary rows in the rail: label over value, values wrap instead of clipping */
+  .flow-sum-row { flex-direction: column; align-items: flex-start; gap: 2px; padding: 6px 0; border-radius: 0; }
+  .flow-sum-row:hover { background: transparent; }
+  .flow-sum-row .v { text-align: left; font-weight: 500; overflow-wrap: anywhere; }
+  .flow-sum-row:hover .v { text-decoration: underline; text-underline-offset: 3px; }
+  .flow-summary-group { letter-spacing: 0; text-transform: none; font-weight: 400; font-size: 12px; }
+  .flow-maps-btn { border: 0; padding: 0; text-decoration: underline; text-underline-offset: 3px; font-weight: 400; }
+
   /* ---- photo step ---- */
   .flow-photo-preview {
     display: block; width: 100%; max-height: 320px; object-fit: contain;
@@ -1586,6 +1594,8 @@ function renderSections() {
   const inSummary = state.activeSection === 'summary';
   $('flow-sections').style.display = inSummary ? 'none' : '';
   $('flow-summary-nav').hidden = !inSummary;
+  const prow = document.querySelector('.flow-progress-row');
+  if (prow) prow.style.display = inSummary ? 'none' : '';
   if (inSummary) renderSummaryNav();
 }
 
