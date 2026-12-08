@@ -799,6 +799,20 @@ body,body.qgc-theme{background:#0a0a0a!important;color:#ededed;align-items:flex-
 .main-panel input:not([type=checkbox]):not([type=radio]){background:transparent!important;border:0!important;border-bottom:1px solid #666!important;border-radius:0!important;color:#ededed!important;box-shadow:none!important}
 .main-panel button:not(.niv-lang-current):not(.account-add){background:transparent!important;color:#ededed!important;border:0!important;border-bottom:1px solid #ededed!important;border-radius:0!important;width:auto;box-shadow:none!important}
 .main-panel .field label{color:#a8a8a8}
+/* Dec 8: account picker and notices in the same prose style */
+.geo-note,.main-panel .geo-note{background:none!important;border:0!important;border-radius:0!important;padding:0!important;margin:0 0 28px!important;color:#a8a8a8!important;font-size:1.05rem!important;line-height:1.7!important;box-shadow:none!important}
+.geo-note a{color:#ededed!important;text-decoration:underline!important;text-decoration-color:#666}
+.accounts-title{font-weight:400!important;font-size:1.05rem!important;color:#a8a8a8!important;text-transform:none!important;letter-spacing:0!important}
+.account-pill,.account-add{background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:4px 0!important;margin:0!important;min-height:0!important;width:auto!important;display:block!important;text-align:left!important;color:#ededed!important}
+.account-avatar,.account-add-icon{display:none!important}
+.account-meta{display:inline!important}
+.account-name{display:inline!important;font-size:1.25rem!important;font-weight:400!important;color:#ededed!important;border-bottom:1px solid #ededed;white-space:normal!important}
+.account-add>span:last-child{font-size:1.25rem;color:#ededed;border-bottom:1px solid #ededed}
+.account-kind,.account-pill .account-email{display:inline!important;font-size:1rem!important;color:#8a8a8a!important;margin-left:10px}
+.account-pill:hover .account-name,.account-add:hover>span:last-child{border-bottom-color:#fff}
+.main-panel button.account-pill:not(#x):not(#y),.main-panel button.account-add:not(#x){border:0!important;border-bottom:0!important}
+.account-kind{font-weight:400!important}
+#accounts-list{display:flex;flex-direction:column;gap:6px;margin:12px 0 28px}
 </style>
 <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
 <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.11.0/firebase-app.js">

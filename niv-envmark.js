@@ -97,7 +97,7 @@
   function lsSet(k, v) {
     try { window.localStorage.setItem(k, v); } catch (_) { /* ignore */ }
   }
-  function isMark(v) { return v === 'prod' || v === 'dev'; }
+  function isMark(v) { return v === 'prod'; } /* dev mark retired Dec 8 2026 */
 
   function getMark() {
     try {
@@ -150,7 +150,7 @@
     list.push(email);
     return setAccounts(list);
   }
-  function isDev() { return getMark() === 'dev'; }
+  function isDev() { return false; }
   function isProd() { return getMark() === 'prod'; }
 
 
@@ -409,7 +409,7 @@
       closeModal();
       setMark('');
     } else if (m === 'prod') {
-      setMark('dev');
+      setMark('');
     } else { setMark('prod'); captureAccountFromCard(); }
     refreshAll();
   }
@@ -648,8 +648,7 @@
   function applyQueryEnv() {
     try {
       var q = new URLSearchParams(window.location.search).get('env');
-      if (q === 'dev') setMark('dev');
-      else if (q === 'prod') setMark('prod');
+      if (q === 'prod') setMark('prod');
       else if (q === 'none') setMark('');
     } catch (_) { /* ignore */ }
   }

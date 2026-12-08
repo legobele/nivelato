@@ -679,7 +679,7 @@ Verifique todas las medidas calculadas con mediciones manuales antes de cotizar 
   /* banner zone: dev replaces free; no signal, no banner */
   var host = location.hostname || '';
   var devSignal = /(^|\.)(testing|beta|debug|dev)\./.test(host) || host === 'localhost' || host === '127.0.0.1';
-  try { if (localStorage.getItem('niv-dev') === '1') devSignal = true; } catch (e) {}
+  devSignal = false;
   var banner = document.getElementById('wiz-banner');
   if (banner && devSignal) {
     banner.hidden = false; banner.className = 'wiz-banner dev';
